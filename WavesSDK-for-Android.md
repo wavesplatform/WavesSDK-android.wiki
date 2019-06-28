@@ -5,12 +5,12 @@
 WavesSDK – it is mobile libraries for easy and simple co-working Waves blockchain platform and any mobile app
 
 ## Easy start with WavesSDK
-* [Android-SDK](wavesplatform/docs/easy_start.md)
+* [Android-SDK](https://github.com/wavesplatform/WavesSDK-android/wiki/Easy-start-with-WavesSDK-for-Android)
 * [iOS-SDK](https://github.com/wavesplatform/WavesSDK-iOS)
 
 ## Libraries are divided into 3 main parts:
 
-* [Waves Crypto](wavesplatform/docs/waves_crypto.md) – section responsible for generating seed-phrases, converting it into public and private keys, obtaining address, verifying, translating bytes into a string and reverse, signing the data with a private key and other. All things that prepare to interact with crypto part of blockchain
+* [Waves Crypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Mobile-Waves-Crypto) – section responsible for generating seed-phrases, converting it into public and private keys, obtaining address, verifying, translating bytes into a string and reverse, signing the data with a private key and other. All things that prepare to interact with crypto part of blockchain
 * [Waves Models](wavesplatform/docs/waves_models.md) – models of transactions and other data transfer objects for work with Waves Services, also it is release signing data with private key
 * [Waves Services](wavesplatform/docs/waves_services.md) – net services for sending transactions and getting data from blockchain
 
