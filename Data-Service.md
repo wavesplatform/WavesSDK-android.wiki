@@ -4,7 +4,7 @@ The full list of the Data service methods is available at [Data Service Swagger]
 
 ## Methods list:
 * alias()
-```java
+```kotlin
     /**
      * Get address for alias
      */
@@ -12,7 +12,7 @@ The full list of the Data service methods is available at [Data Service Swagger]
     fun alias(@Path("alias") alias: String?): Observable<AliasDataResponse>
 ```
 * aliases()
-```java
+```kotlin
     /**
      * Get a list of aliases for a given address
      */
@@ -20,7 +20,7 @@ The full list of the Data service methods is available at [Data Service Swagger]
     fun aliases(@Query("address") address: String?): Observable<AliasesResponse>
 ```
 * assets()
-```java
+```kotlin
     /**
      * Get asset info by asset ID
      */
@@ -28,7 +28,7 @@ The full list of the Data service methods is available at [Data Service Swagger]
     fun assets(@Query("ids") ids: List<String?>): Observable<AssetsInfoResponse>
 ```
 * pairs()
-```java
+```kotlin
     /**
      * Get pair info by amount and price assets
      */
@@ -37,7 +37,7 @@ The full list of the Data service methods is available at [Data Service Swagger]
               @Path("priceAsset") priceAsset: String?): Observable<PairResponse>
 ```
 * transactionsExchange()
-```java
+```kotlin
     /**
      * Get a list of exchange transactions by applying filters
      */
@@ -49,7 +49,7 @@ The full list of the Data service methods is available at [Data Service Swagger]
     ): Observable<LastTradesResponse>
 ```
 * candles()
-```java
+```kotlin
     /**
      * Get candles by amount and price assets. Maximum amount of candles in response – 1440.
      */
