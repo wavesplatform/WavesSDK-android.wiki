@@ -5,7 +5,7 @@
 WavesSDK – it is mobile libraries for easy and simple co-working Waves blockchain platform and any mobile app
 
 ## Easy start with WavesSDK
-* [Android-SDK](wavesplatform/docs/easy_start.md)
+* [Android-SDK](https://github.com/wavesplatform/WavesSDK-android/wiki/Easy-start-with-WavesSDK-for-Android)
 * [iOS-SDK](https://github.com/wavesplatform/WavesSDK-iOS)
 
 ## Libraries are divided into 3 main parts:
