@@ -21,32 +21,8 @@ Crypto-methods blake2b, keccak and sha256 needs for creation private key from se
 
 ## Methods list:
 
-* blake2b(input: Bytes): Bytes
-* keccak(input: Bytes): Bytes
-* sha256(input: Bytes): Bytes
-* base58encode(input: Bytes): String
-* base58decode(input: String): Bytes
-* base64encode(input: Bytes): String
-* base64decode(input: String): Bytes
-* keyPair(seed: Seed): KeyPair
-* publicKey(seed: Seed): PublicKey
-* privateKey(seed: Seed): PrivateKey
-* addressByPublicKey(publicKey: PublicKey, chainId: String?): Address
-* addressBySeed(seed: Seed, chainId: String?): Address
-* randomSeed(): Seed
-* signBytesWithPrivateKey(bytes: Bytes, privateKey: PrivateKey): Bytes
-* signBytesWithSeed(bytes: Bytes, seed: Seed): Bytes
-* verifySignature(publicKey: PublicKey, bytes: Bytes, signature: Bytes): Boolean
-* verifyPublicKey(publicKey: PublicKey): Boolean
-* verifyAddress(address: Address, chainId: String, publicKey: PublicKey): Boolean
-
-## Interface:
-```java
-/**
- * Collection of functions to work with Waves basic types and crypto primitives used by Waves
- */
-interface WavesCrypto {
-
+* blake2b()
+```kotlin
     /**
      * BLAKE2 are cryptographic hash function
      *
@@ -54,15 +30,19 @@ interface WavesCrypto {
      * @return byte array of hash values
      */
     fun blake2b(input: Bytes): Bytes
-
-    /**
+```
+* keccak()
+```kotlin
+   /**
      * Keccak are secure hash algorithm
      *
      * @param input byte array of input data
      * @return byte array of hash values
      */
     fun keccak(input: Bytes): Bytes
-
+```
+* sha256()
+```kotlin
     /**
      * SHA-256 are cryptographic hash function
      *
@@ -70,7 +50,9 @@ interface WavesCrypto {
      * @return byte array of hash values
      */
     fun sha256(input: Bytes): Bytes
-
+```
+* base58encode()
+```kotlin
     /**
      * Base58 binary-to-text encoding function used to represent large integers as alphanumeric text.
      * Compared to Base64 like in base64encode(), the following similar-looking letters are omitted:
@@ -81,7 +63,9 @@ interface WavesCrypto {
      * @return encoded string containing Base58 characters
      */
     fun base58encode(input: Bytes): String
-
+```
+* base58decode()
+```kotlin
     /**
      * Base58 text-to-binary function used to restore data encoded by Base58,
      * reverse of base58encode()
@@ -90,7 +74,9 @@ interface WavesCrypto {
      * @return decoded byte array
      */
     fun base58decode(input: String): Bytes
-
+```
+* base64encode()
+```kotlin
     /**
      *  Base64 binary-to-text encoding function used to represent binary data in an ASCII
      *  string format by translating it into a radix-64 representation.
@@ -100,7 +86,9 @@ interface WavesCrypto {
      *  @return String containing Base64 characters
      */
     fun base64encode(input: Bytes): String
-
+```
+* base64decode()
+```kotlin
     /**
      * Base64 text-to-binary function used to restore data encoded by Base64,
      * reverse of base64encode()
@@ -109,39 +97,53 @@ interface WavesCrypto {
      * @return decoded byte array
      */
     fun base64decode(input: String): Bytes
-
+```
+* keyPair()
+```kotlin
     /**
      * @return a public and private key-pair by seed-phrase
      */
     fun keyPair(seed: Seed): KeyPair
-
+```
+* publicKey()
+```kotlin
     /**
      * @return a public key as String by seed-phrase
      */
     fun publicKey(seed: Seed): PublicKey
-
+```
+* privateKey()
+```kotlin
     /**
      * @return a private key as String by seed-phrase
      */
     fun privateKey(seed: Seed): PrivateKey
-
+```
+* addressByPublicKey()
+```kotlin
     /**
      * @return a new generated Waves address as String from the publicKey and chainId
      */
     fun addressByPublicKey(publicKey: PublicKey, chainId: String?): Address
-
+```
+* addressBySeed()
+```kotlin
     /**
      * @return a new generated Waves address as String from the seed-phrase
      */
     fun addressBySeed(seed: Seed, chainId: String?): Address
-
+```
+* randomSeed()
+```kotlin
     /**
      * Random Seed-phrase generator from 2048 prepared words.
      * It's a list of words which store all the information needed to recover a private key
      * @return a new randomly generated BIP39 seed-phrase
      */
     fun randomSeed(): Seed
-
+```
+* signBytesWithPrivateKey()
+```kotlin
     /**
      * @param privateKey is a key to an address that gives access
      * to the management of the tokens on that address as String.
@@ -149,22 +151,30 @@ interface WavesCrypto {
      * @return signature for the bytes by privateKey as byte array
      */
     fun signBytesWithPrivateKey(bytes: Bytes, privateKey: PrivateKey): Bytes
-
+```
+* signBytesWithSeed()
+```kotlin
     /**
      * @return signature for the bytes by seed-phrase as byte array
      */
     fun signBytesWithSeed(bytes: Bytes, seed: Seed): Bytes
-
+```
+* verifySignature()
+```kotlin
     /**
      * @return true if signature is a valid signature of bytes by publicKey
      */
     fun verifySignature(publicKey: PublicKey, bytes: Bytes, signature: Bytes): Boolean
-
+```
+* verifyPublicKey()
+```kotlin
     /**
      * @return true if publicKey is a valid public key
      */
     fun verifyPublicKey(publicKey: PublicKey): Boolean
-
+```
+* verifyAddress()
+```kotlin
     /**
      * Checks address for a valid by optional chainId and publicKey params
      * If params non null it's will be checked.
@@ -174,5 +184,4 @@ interface WavesCrypto {
      * @return true if address is a valid Waves address for optional chainId and publicKey
      */
     fun verifyAddress(address: Address, chainId: String? = null, publicKey: PublicKey? = null): Boolean
-}
 ```
