@@ -3,24 +3,28 @@ It is matcher for DEX, decentralized exchange of Waves. It collects orders from 
 The full list of matcher methods is available at [Matcher Service Swagger](https://matcher.wavesplatform.com/api-docs/index.html#/matcher)
 
 ## Methods list:
-* balanceReserved(publicKey: String?, timestamp: Long, signature: String): Map<String, Long>
-* orderBook(): MarketsResponse
-* orderBook(amountAsset: String?, priceAsset: String?): OrderBookResponse
-* orderBookTradableBalance(amountAsset: String?, priceAsset: String?, address: String?): LinkedTreeMap<String, Long>
-* myOrders(amountAsset: String?, priceAsset: String?, publicKey: String?, signature: String?, timestamp: Long): List<AssetPairOrderResponse>
-* createOrder(@Body orderRequest: CreateOrderRequest): Any
-* cancelOrder(amountAsset: String?, priceAsset: String?, cancelOrderRequest: CancelOrderRequest?): Any
-* matcherPublicKey(): String
-## Interface:
+* createOrder()
 ```java
-/**
- * It is matcher Service for DEX, decentralized exchange of Waves.
- * It collects and matches all orders from users by Exchange transactions
- * and sends it to blockchain.
- * For more information: [Matcher Swagger]({https://matcher.wavesplatform.com/api-docs/index.html#/matcher)
- */
-interface MatcherService {
-
+    /**
+     * Place a new limit order (buy or sell)
+     */
+    @POST("matcher/orderbook")
+    fun createOrder(@Body orderRequest: CreateOrderRequest): Observable<Any>
+```
+* cancelOrder()
+```java
+    /**
+     * Cancel previously submitted order if it's not already filled completely
+     */
+    @POST("matcher/orderbook/{amountAsset}/{priceAsset}/cancel")
+    fun cancelOrder(
+        @Path("amountAsset") amountAsset: String?,
+        @Path("priceAsset") priceAsset: String?,
+        @Body cancelOrderRequest: CancelOrderRequest?
+    ): Observable<Any>
+```
+* balanceReserved()
+```java
     /**
      * Get non-zero balance of open orders
      */
@@ -30,22 +34,28 @@ interface MatcherService {
         @Header("Timestamp") timestamp: Long,
         @Header("Signature") signature: String
     ): Observable<Map<String, Long>>
-
+```
+* orderBook()
+```java
     /**
-     * Get the open trading markets along with trading pairs meta data
+     * Get the all open trading markets along with trading pairs meta data
      */
     @GET("matcher/orderbook")
     fun orderBook(): Observable<MarketsResponse>
-
+```
+* orderBook()
+```java
     /**
-     * Get OrderResponse Book for a given Asset Pair
+     * Get orderbook for a given asset pair
      */
     @GET("matcher/orderbook/{amountAsset}/{priceAsset}")
     fun orderBook(
             @Path("amountAsset") amountAsset: String?,
             @Path("priceAsset") priceAsset: String?
     ): Observable<OrderBookResponse>
-
+```
+* orderBookTradableBalance()
+```java
     /**
      * Get Tradable balance for the given Asset Pair
      */
@@ -55,7 +65,9 @@ interface MatcherService {
         @Path("priceAsset") priceAsset: String?,
         @Path("address") address: String?
     ): Observable<LinkedTreeMap<String, Long>>
-
+```
+* myOrders()
+```java
     /**
      * Get OrderResponse History for a given Asset Pair and Public Key
      */
@@ -67,27 +79,12 @@ interface MatcherService {
         @Header("signature") signature: String?,
         @Header("timestamp") timestamp: Long
     ): Observable<List<AssetPairOrderResponse>>
-
-    /**
-     * Place a new limit order (buy or sell)
-     */
-    @POST("matcher/orderbook")
-    fun createOrder(@Body orderRequest: CreateOrderRequest): Observable<Any>
-
-    /**
-     * Cancel previously submitted order if it's not already filled completely
-     */
-    @POST("matcher/orderbook/{amountAsset}/{priceAsset}/cancel")
-    fun cancelOrder(
-        @Path("amountAsset") amountAsset: String?,
-        @Path("priceAsset") priceAsset: String?,
-        @Body cancelOrderRequest: CancelOrderRequest?
-    ): Observable<Any>
-
+```
+* matcherPublicKey()
+```java
     /**
      * Get matcher public key
      */
     @GET("matcher")
     fun matcherPublicKey(): Observable<String>
-}
 ```
