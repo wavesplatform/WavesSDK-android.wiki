@@ -6,6 +6,14 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 
 ## Methods list:
 * wavesBalance(address: String?): WavesBalanceResponse
+```java
+/**
+     * Account's Waves balance
+     * @param address Address
+     */
+    @GET("addresses/balance/{address}")
+    fun wavesBalance(@Path("address") address: String?): Observable<WavesBalanceResponse>
+```
 * scriptInfo(address: String): ScriptInfoResponse
 * assetsBalance(address: String?): AssetBalancesResponse
 * addressBalance(address: String?, assetId: String?): AddressAssetBalanceResponse
