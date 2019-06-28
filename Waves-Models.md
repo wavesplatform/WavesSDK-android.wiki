@@ -1,0 +1,1 @@
+Models of transactions and other data transfer objects for work with Waves Services, also it is release signing data with private key
