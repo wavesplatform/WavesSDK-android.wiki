@@ -17,5 +17,7 @@ Models of transactions and other data transfer objects for work with Waves Servi
 * TransferTransaction – sends amount of asset on address
 
 ## Matcher Requests
-* CreateOrderRequest
-* CancelOrderRequest
+* CreateOrderRequest – create a order to DEX-matcher, decentralized exchange of Waves
+* CancelOrderRequest – cancel the order in DEX-matcher
+
+All response by requests in success returns init transaction with common parameters.
