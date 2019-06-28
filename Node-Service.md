@@ -14,6 +14,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     @GET("addresses/balance/{address}")
     fun wavesBalance(@Path("address") address: String?): Observable<WavesBalanceResponse>
 ```
+
 * scriptInfo()
 ```java
     /**
@@ -23,6 +24,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     @GET("addresses/scriptInfo/{address}")
     fun scriptInfo(@Path("address") address: String): Observable<ScriptInfoResponse>
 ```
+
 * assetsBalance()
 ```java
     /**
@@ -32,6 +34,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     @GET("assets/balance/{address}")
     fun assetsBalance(@Path("address") address: String?): Observable<AssetBalancesResponse>
 ```
+
 * addressBalance(address: String?, assetId: String?): AddressAssetBalanceResponse
 ```java
     /**
@@ -45,6 +48,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
             @Path("assetId") assetId: String?
     ): Observable<AddressAssetBalanceResponse>
 ```
+
 * assetDetails(assetId: String): AssetsDetailsResponse
 ```java
     /**
@@ -54,6 +58,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     @GET("/assets/details/{assetId}")
     fun assetDetails(@Path("assetId") assetId: String): Observable<AssetsDetailsResponse>
 ```
+
 * transactionsAddress(address: String?, limit: Int): List<List<HistoryTransactionResponse>>
 ```java
     /**
@@ -65,6 +70,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsAddress(@Path("address") address: String?,
                             @Path("limit") limit: Int): Observable<List<List<HistoryTransactionResponse>>>
 ```
+
 * blockHeight(): HeightResponse
 ```java
     /**
@@ -82,6 +88,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     @GET("leasing/active/{address}")
     fun leasingActive(@Path("address") address: String?): Observable<List<HistoryTransactionResponse>>
 ```
+
 * utilsTime(): UtilsTimeResponse
 ```java
     /**
@@ -90,6 +97,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     @GET("/utils/time")
     fun utilsTime(): Observable<UtilsTimeResponse>
 ```
+
 * transactionsBroadcast(transaction: IssueTransaction): IssueTransactionResponse
 * transactionsBroadcast(transaction: TransferTransaction): TransferTransactionResponse
 * transactionsBroadcast(transaction: ReissueTransaction): ReissueTransactionResponse
