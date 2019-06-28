@@ -1,5 +1,3 @@
-# WavesSDK for Android
-
 [**Website**](https://wavesplatform.com/) | [**Discord**](https://discord.gg/cnFmDyA) | [**Forum**](https://forum.wavesplatform.com/) | [**Support**](https://support.wavesplatform.com/) | [**Documentation**](https://docs.wavesplatform.com)
 
 <img src="https://cdn-images-1.medium.com/max/1600/1*zrXgB0XYRjOWfFk8vk8dkQ.png" width="700" height="366" border="0" />
