@@ -4,7 +4,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
 
 ## Methods list:
 * createOrder()
-```scala
+```kotlin
     /**
      * Place a new limit order (buy or sell)
      */
@@ -12,7 +12,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     fun createOrder(@Body orderRequest: CreateOrderRequest): Observable<Any>
 ```
 * cancelOrder()
-```scala
+```kotlin
     /**
      * Cancel previously submitted order if it's not already filled completely
      */
@@ -24,7 +24,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<Any>
 ```
 * balanceReserved()
-```scala
+```kotlin
     /**
      * Get non-zero balance of open orders
      */
@@ -36,7 +36,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<Map<String, Long>>
 ```
 * orderBook()
-```scala
+```kotlin
     /**
      * Get the all open trading markets along with trading pairs meta data
      */
@@ -44,7 +44,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     fun orderBook(): Observable<MarketsResponse>
 ```
 * orderBook()
-```scala
+```kotlin
     /**
      * Get orderbook for a given asset pair
      */
@@ -55,7 +55,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<OrderBookResponse>
 ```
 * orderBookTradableBalance()
-```scala
+```kotlin
     /**
      * Get Tradable balance for the given Asset Pair
      */
@@ -67,7 +67,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<LinkedTreeMap<String, Long>>
 ```
 * myOrders()
-```scala
+```kotlin
     /**
      * Get OrderResponse History for a given Asset Pair and Public Key
      */
