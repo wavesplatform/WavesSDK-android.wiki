@@ -15,7 +15,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 * transactionsAddress(address: String?, limit: Int): List<List<HistoryTransactionResponse>>
 
 * blockHeight(): HeightResponse
-***
+
 * leasingActive(address: String?): List<HistoryTransactionResponse>
 
 * utilsTime(): UtilsTimeResponse
