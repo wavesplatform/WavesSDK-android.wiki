@@ -4,7 +4,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
 
 ## Methods list:
 * createOrder()
-```java
+```scala
     /**
      * Place a new limit order (buy or sell)
      */
@@ -12,7 +12,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     fun createOrder(@Body orderRequest: CreateOrderRequest): Observable<Any>
 ```
 * cancelOrder()
-```java
+```scala
     /**
      * Cancel previously submitted order if it's not already filled completely
      */
@@ -24,7 +24,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<Any>
 ```
 * balanceReserved()
-```java
+```scala
     /**
      * Get non-zero balance of open orders
      */
@@ -36,7 +36,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<Map<String, Long>>
 ```
 * orderBook()
-```java
+```scala
     /**
      * Get the all open trading markets along with trading pairs meta data
      */
@@ -44,7 +44,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     fun orderBook(): Observable<MarketsResponse>
 ```
 * orderBook()
-```java
+```scala
     /**
      * Get orderbook for a given asset pair
      */
@@ -55,7 +55,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<OrderBookResponse>
 ```
 * orderBookTradableBalance()
-```java
+```scala
     /**
      * Get Tradable balance for the given Asset Pair
      */
@@ -67,7 +67,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<LinkedTreeMap<String, Long>>
 ```
 * myOrders()
-```java
+```scala
     /**
      * Get OrderResponse History for a given Asset Pair and Public Key
      */
@@ -81,7 +81,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
     ): Observable<List<AssetPairOrderResponse>>
 ```
 * matcherPublicKey()
-```java
+```kotlin
     /**
      * Get matcher public key
      */
