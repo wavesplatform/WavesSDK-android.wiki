@@ -5,29 +5,35 @@ For users, it looks like a normal Internet service on client-server principle. E
 The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html)
 
 ## Methods list:
-wavesBalance(address: String?): WavesBalanceResponse
-scriptInfo(address: String): ScriptInfoResponse
-assetsBalance(address: String?): AssetBalancesResponse
-addressBalance(address: String?, assetId: String?): AddressAssetBalanceResponse
-assetDetails(assetId: String): AssetsDetailsResponse
-transactionsAddress(address: String?, limit: Int): List<List<HistoryTransactionResponse>>
-blockHeight(): HeightResponse
-leasingActive(address: String?): List<HistoryTransactionResponse>
-utilsTime(): UtilsTimeResponse
-transactionsBroadcast(transaction: IssueTransaction): IssueTransactionResponse
-transactionsBroadcast(transaction: TransferTransaction): TransferTransactionResponse
-transactionsBroadcast(transaction: ReissueTransaction): ReissueTransactionResponse
-transactionsBroadcast(transaction: BurnTransaction): BurnTransactionResponse
-transactionsBroadcast(transaction: ExchangeTransaction): ExchangeTransactionResponse
-transactionsBroadcast(transaction: CreateLeasingTransaction): CreateLeasingTransactionResponse
-transactionsBroadcast(transaction: CancelLeasingTransaction): CancelLeasingTransactionResponse
-transactionsBroadcast(transaction: AliasTransaction): AliasTransactionResponse
-transactionsBroadcast(transaction: MassTransferTransaction): MassTransferTransactionResponse
-transactionsBroadcast(transaction: DataTransaction): DataTransactionResponse
-transactionsBroadcast(transaction: ScriptTransaction): ScriptTransactionResponse
-transactionsBroadcast(transaction: SponsorshipTransaction): SponsorshipTransactionResponse
-transactionsBroadcast(transaction: SetAssetScriptTransaction): SetAssetScriptTransaction
-transactionsBroadcast(transaction: ScriptInvocationTransaction): ScriptInvocationTransactionResponse
+* wavesBalance(address: String?): WavesBalanceResponse
+* scriptInfo(address: String): ScriptInfoResponse
+***
+* assetsBalance(address: String?): AssetBalancesResponse
+* addressBalance(address: String?, assetId: String?): AddressAssetBalanceResponse
+* assetDetails(assetId: String): AssetsDetailsResponse
+***
+* transactionsAddress(address: String?, limit: Int): List<List<HistoryTransactionResponse>>
+***
+* blockHeight(): HeightResponse
+***
+* leasingActive(address: String?): List<HistoryTransactionResponse>
+***
+* utilsTime(): UtilsTimeResponse
+***
+* transactionsBroadcast(transaction: IssueTransaction): IssueTransactionResponse
+* transactionsBroadcast(transaction: TransferTransaction): TransferTransactionResponse
+* transactionsBroadcast(transaction: ReissueTransaction): ReissueTransactionResponse
+* transactionsBroadcast(transaction: BurnTransaction): BurnTransactionResponse
+* transactionsBroadcast(transaction: ExchangeTransaction): ExchangeTransactionResponse
+* transactionsBroadcast(transaction: CreateLeasingTransaction): CreateLeasingTransactionResponse
+* transactionsBroadcast(transaction: CancelLeasingTransaction): CancelLeasingTransactionResponse
+* transactionsBroadcast(transaction: AliasTransaction): AliasTransactionResponse
+* transactionsBroadcast(transaction: MassTransferTransaction): MassTransferTransactionResponse
+* transactionsBroadcast(transaction: DataTransaction): DataTransactionResponse
+* transactionsBroadcast(transaction: ScriptTransaction): ScriptTransactionResponse
+* transactionsBroadcast(transaction: SponsorshipTransaction): SponsorshipTransactionResponse
+* transactionsBroadcast(transaction: SetAssetScriptTransaction): SetAssetScriptTransaction
+* transactionsBroadcast(transaction: ScriptInvocationTransaction): ScriptInvocationTransactionResponse
 
 ## Interface:
 ```java
