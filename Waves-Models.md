@@ -17,7 +17,7 @@ Models of transactions and other data transfer objects for work with Waves Servi
 * TransferTransaction – sends amount of asset on address
 
 All response by requests in success returns init transaction with common parameters.
-```java
+```javascript
     /**
      * ID of the transaction type. Correct values in [1; 16] @see[BaseTransaction.Companion]
      */
