@@ -7,19 +7,19 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ## Methods list:
 * wavesBalance(address: String?): WavesBalanceResponse
 * scriptInfo(address: String): ScriptInfoResponse
-***
+
 * assetsBalance(address: String?): AssetBalancesResponse
 * addressBalance(address: String?, assetId: String?): AddressAssetBalanceResponse
 * assetDetails(assetId: String): AssetsDetailsResponse
-***
+
 * transactionsAddress(address: String?, limit: Int): List<List<HistoryTransactionResponse>>
-***
+
 * blockHeight(): HeightResponse
 ***
 * leasingActive(address: String?): List<HistoryTransactionResponse>
-***
+
 * utilsTime(): UtilsTimeResponse
-***
+
 * transactionsBroadcast(transaction: IssueTransaction): IssueTransactionResponse
 * transactionsBroadcast(transaction: TransferTransaction): TransferTransactionResponse
 * transactionsBroadcast(transaction: ReissueTransaction): ReissueTransactionResponse
