@@ -1,5 +1,3 @@
-# Mobile Waves Crypto
-
 Collection of functions to work with Waves basic types and crypto primitives used by Waves.
 
 ## Main definitions
