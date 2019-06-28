@@ -5,23 +5,91 @@ For users, it looks like a normal Internet service on client-server principle. E
 The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html)
 
 ## Methods list:
-* wavesBalance(address: String?): WavesBalanceResponse
+* wavesBalance()
 ```java
-/**
+    /**
      * Account's Waves balance
      * @param address Address
      */
     @GET("addresses/balance/{address}")
     fun wavesBalance(@Path("address") address: String?): Observable<WavesBalanceResponse>
 ```
-* scriptInfo(address: String): ScriptInfoResponse
-* assetsBalance(address: String?): AssetBalancesResponse
+* scriptInfo()
+```java
+    /**
+     * Account's script
+     * @param address Address
+     */
+    @GET("addresses/scriptInfo/{address}")
+    fun scriptInfo(@Path("address") address: String): Observable<ScriptInfoResponse>
+```
+* assetsBalance()
+```java
+    /**
+     * Account's balances for all assets by address
+     * @param address Address
+     */
+    @GET("assets/balance/{address}")
+    fun assetsBalance(@Path("address") address: String?): Observable<AssetBalancesResponse>
+```
 * addressBalance(address: String?, assetId: String?): AddressAssetBalanceResponse
+```java
+    /**
+     * Account's assetId balance by address
+     * @param address Address
+     * @param assetId AssetId
+     */
+    @GET("assets/balance/{address}/{assetId}")
+    fun addressBalance(
+            @Path("address") address: String?,
+            @Path("assetId") assetId: String?
+    ): Observable<AddressAssetBalanceResponse>
+```
 * assetDetails(assetId: String): AssetsDetailsResponse
+```java
+    /**
+     * Provides detailed information about given asset
+     * @param assetId Asset Id
+     */
+    @GET("/assets/details/{assetId}")
+    fun assetDetails(@Path("assetId") assetId: String): Observable<AssetsDetailsResponse>
+```
 * transactionsAddress(address: String?, limit: Int): List<List<HistoryTransactionResponse>>
+```java
+    /**
+     * Get list of transactions where specified address has been involved
+     * @param address Address
+     * @param limit Number of transactions to be returned. Max is last 1000.
+     */
+    @GET("transactions/address/{address}/limit/{limit}")
+    fun transactionsAddress(@Path("address") address: String?,
+                            @Path("limit") limit: Int): Observable<List<List<HistoryTransactionResponse>>>
+```
 * blockHeight(): HeightResponse
+```java
+    /**
+     * Get current Waves block-chain height
+     */
+    @GET("blocks/height")
+    fun blockHeight(): Observable<HeightResponse>
+```
 * leasingActive(address: String?): List<HistoryTransactionResponse>
+```java
+    /**
+     * Active leasing transactions of account
+     * @param address Address
+     */
+    @GET("leasing/active/{address}")
+    fun leasingActive(@Path("address") address: String?): Observable<List<HistoryTransactionResponse>>
+```
 * utilsTime(): UtilsTimeResponse
+```java
+    /**
+     * Current Node time (UTC)
+     */
+    @GET("/utils/time")
+    fun utilsTime(): Observable<UtilsTimeResponse>
+```
 * transactionsBroadcast(transaction: IssueTransaction): IssueTransactionResponse
 * transactionsBroadcast(transaction: TransferTransaction): TransferTransactionResponse
 * transactionsBroadcast(transaction: ReissueTransaction): ReissueTransactionResponse
