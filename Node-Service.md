@@ -35,7 +35,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun assetsBalance(@Path("address") address: String?): Observable<AssetBalancesResponse>
 ```
 
-* addressBalance(address: String?, assetId: String?): AddressAssetBalanceResponse
+* addressBalance()
 ```java
     /**
      * Account's assetId balance by address
@@ -49,7 +49,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     ): Observable<AddressAssetBalanceResponse>
 ```
 
-* assetDetails(assetId: String): AssetsDetailsResponse
+* assetDetails()
 ```java
     /**
      * Provides detailed information about given asset
@@ -59,7 +59,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun assetDetails(@Path("assetId") assetId: String): Observable<AssetsDetailsResponse>
 ```
 
-* transactionsAddress(address: String?, limit: Int): List<List<HistoryTransactionResponse>>
+* transactionsAddress()
 ```java
     /**
      * Get list of transactions where specified address has been involved
@@ -71,7 +71,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
                             @Path("limit") limit: Int): Observable<List<List<HistoryTransactionResponse>>>
 ```
 
-* blockHeight(): HeightResponse
+* blockHeight()
 ```java
     /**
      * Get current Waves block-chain height
@@ -79,7 +79,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     @GET("blocks/height")
     fun blockHeight(): Observable<HeightResponse>
 ```
-* leasingActive(address: String?): List<HistoryTransactionResponse>
+* leasingActive()
 ```java
     /**
      * Active leasing transactions of account
@@ -89,7 +89,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun leasingActive(@Path("address") address: String?): Observable<List<HistoryTransactionResponse>>
 ```
 
-* utilsTime(): UtilsTimeResponse
+* utilsTime()
 ```java
     /**
      * Current Node time (UTC)
@@ -98,196 +98,129 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun utilsTime(): Observable<UtilsTimeResponse>
 ```
 
-* transactionsBroadcast(transaction: IssueTransaction): IssueTransactionResponse
-* transactionsBroadcast(transaction: TransferTransaction): TransferTransactionResponse
-* transactionsBroadcast(transaction: ReissueTransaction): ReissueTransactionResponse
-* transactionsBroadcast(transaction: BurnTransaction): BurnTransactionResponse
-* transactionsBroadcast(transaction: ExchangeTransaction): ExchangeTransactionResponse
-* transactionsBroadcast(transaction: CreateLeasingTransaction): CreateLeasingTransactionResponse
-* transactionsBroadcast(transaction: CancelLeasingTransaction): CancelLeasingTransactionResponse
-* transactionsBroadcast(transaction: AliasTransaction): AliasTransactionResponse
-* transactionsBroadcast(transaction: MassTransferTransaction): MassTransferTransactionResponse
-* transactionsBroadcast(transaction: DataTransaction): DataTransactionResponse
-* transactionsBroadcast(transaction: ScriptTransaction): ScriptTransactionResponse
-* transactionsBroadcast(transaction: SponsorshipTransaction): SponsorshipTransactionResponse
-* transactionsBroadcast(transaction: SetAssetScriptTransaction): SetAssetScriptTransaction
-* transactionsBroadcast(transaction: ScriptInvocationTransaction): ScriptInvocationTransactionResponse
-
-## Interface:
+* transactionsBroadcast() – IssueTransaction
 ```java
-/**
- * Service for working with nodes.
- * For more information: [Nodes Swagger]({https://nodes.wavesnodes.com/api-docs/index.html#!/assets/balances)
- * Any transactions you can check at [Waves Explorer]({https://wavesexplorer.com/)
- */
-interface NodeService {
-
-    /**
-     * Account's Waves balance
-     * @param address Address
-     */
-    @GET("addresses/balance/{address}")
-    fun wavesBalance(@Path("address") address: String?): Observable<WavesBalanceResponse>
-
-    /**
-     * Account's script
-     * @param address Address
-     */
-    @GET("addresses/scriptInfo/{address}")
-    fun scriptInfo(@Path("address") address: String): Observable<ScriptInfoResponse>
-
-    /**
-     * Account's balances for all assets by address
-     * @param address Address
-     */
-    @GET("assets/balance/{address}")
-    fun assetsBalance(@Path("address") address: String?): Observable<AssetBalancesResponse>
-
-    /**
-     * Account's assetId balance by address
-     * @param address Address
-     * @param assetId AssetId
-     */
-    @GET("assets/balance/{address}/{assetId}")
-    fun addressBalance(
-            @Path("address") address: String?,
-            @Path("assetId") assetId: String?
-    ): Observable<AddressAssetBalanceResponse>
-
-    /**
-     * Provides detailed information about given asset
-     * @param assetId Asset Id
-     */
-    @GET("/assets/details/{assetId}")
-    fun assetDetails(@Path("assetId") assetId: String): Observable<AssetsDetailsResponse>
-
-    /**
-     * Get list of transactions where specified address has been involved
-     * @param address Address
-     * @param limit Number of transactions to be returned. Max is last 1000.
-     */
-    @GET("transactions/address/{address}/limit/{limit}")
-    fun transactionsAddress(@Path("address") address: String?,
-                            @Path("limit") limit: Int): Observable<List<List<HistoryTransactionResponse>>>
-    /**
-     * Get current Waves block-chain height
-     */
-    @GET("blocks/height")
-    fun blockHeight(): Observable<HeightResponse>
-
-    /**
-     * Active leasing transactions of account
-     * @param address Address
-     */
-    @GET("leasing/active/{address}")
-    fun leasingActive(@Path("address") address: String?): Observable<List<HistoryTransactionResponse>>
-
-    /**
-     * Current Node time (UTC)
-     */
-    @GET("/utils/time")
-    fun utilsTime(): Observable<UtilsTimeResponse>
-
-
-    // Broadcast transactions //////////////////////////////////////
-
     /**
      * Broadcast issue-transaction (typeId = 3)
      * @param transaction IssueTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: IssueTransaction): Observable<IssueTransactionResponse>
-
+```
+* transactionsBroadcast() – TransferTransaction
+```java
     /**
      * Broadcast transfer-transaction (typeId = 4)
      * @param transaction TransferTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: TransferTransaction): Observable<TransferTransactionResponse>
-
+```
+* transactionsBroadcast() – ReissueTransaction
+```java
     /**
      * Broadcast reissue-transaction (typeId = 5)
      * @param transaction ReissueTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: ReissueTransaction): Observable<ReissueTransactionResponse>
-
-    /**
+```
+* transactionsBroadcast() - BurnTransaction
+```java
+   /**
      * Broadcast burn-transaction (typeId = 6)
      * @param transaction BurnTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: BurnTransaction): Observable<BurnTransactionResponse>
-
+```
+* transactionsBroadcast() - ExchangeTransaction
+```java
     /**
      * Broadcast exchange-transaction (typeId = 7)
      * @param transaction ExchangeTransaction with signature by privateKey
-     *//*
+     */
     @POST("transactions/broadcast")
-    fun transactionsBroadcast(@Body transaction: ExchangeTransaction): Observable<ExchangeTransactionResponse>*/
-
+    fun transactionsBroadcast(@Body transaction: ExchangeTransaction): Observable<ExchangeTransactionResponse>
+```
+* transactionsBroadcast() - CreateLeasingTransaction
+```java
     /**
      * Broadcast lease-transaction (typeId = 8)
      * @param transaction LeaseTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: LeaseTransaction): Observable<LeaseTransactionResponse>
-
-    /**
+```
+* transactionsBroadcast() - CancelLeasingTransaction
+```java
+   /**
      * Broadcast lease-cancel-transaction (typeId = 9)
      * @param transaction LeaseCancelTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: LeaseCancelTransaction): Observable<LeaseCancelTransactionResponse>
-
-    /**
+```
+* transactionsBroadcast() - AliasTransaction
+```java
+   /**
      * Create alias-transaction. Alias - short name for address  (typeId = 10)
      * @param transaction AliasTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: AliasTransaction): Observable<AliasTransactionResponse>
-
+```
+* transactionsBroadcast() - MassTransferTransaction
+```java
     /**
      * Broadcast mass-transfer-transaction (typeId = 11)
      * @param transaction MassTransferTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: MassTransferTransaction): Observable<MassTransferTransactionResponse>
-
+```
+* transactionsBroadcast() - DataTransaction
+```java
     /**
      * Broadcast data-transaction (typeId = 12)
      * @param transaction DataTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: DataTransaction): Observable<DataTransactionResponse>
-
+```
+* transactionsBroadcast() - ScriptTransaction
+```java
     /**
      * Broadcast set-script-transaction, also called address-script  (typeId = 13)
      * @param transaction SetScriptTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: SetScriptTransaction): Observable<SetScriptTransactionResponse>
-
-    /**
+```
+* transactionsBroadcast() - SponsorshipTransaction
+```java
+   /**
      * Broadcast sponsorship-transaction  (typeId = 14)
      * @param transaction SponsorshipTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: SponsorshipTransaction): Observable<SponsorshipTransactionResponse>
-
+```
+* transactionsBroadcast() - SetAssetScriptTransaction
+```java
     /**
      * Broadcast set-asset-script-transaction (typeId = 15)
      * @param transaction SetAssetScriptTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: SetAssetScriptTransaction): Observable<SetAssetScriptTransactionResponse>
-
+```
+* transactionsBroadcast() - ScriptInvocationTransaction
+```java
     /**
      * Broadcast invoke-script-transaction (typeId = 16)
      * @param transaction InvokeScriptTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: InvokeScriptTransaction): Observable<InvokeScriptTransactionResponse>
-
-}
 ```
