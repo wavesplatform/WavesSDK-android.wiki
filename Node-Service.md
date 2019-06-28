@@ -6,7 +6,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 
 ## Methods list:
 * wavesBalance()
-```scala
+```kotlin
     /**
      * Account's Waves balance
      * @param address Address
@@ -16,7 +16,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ```
 
 * scriptInfo()
-```scala
+```kotlin
     /**
      * Account's script
      * @param address Address
@@ -26,7 +26,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ```
 
 * assetsBalance()
-```scala
+```kotlin
     /**
      * Account's balances for all assets by address
      * @param address Address
@@ -36,7 +36,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ```
 
 * addressBalance()
-```scala
+```kotlin
     /**
      * Account's assetId balance by address
      * @param address Address
@@ -50,7 +50,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ```
 
 * assetDetails()
-```scala
+```kotlin
     /**
      * Provides detailed information about given asset
      * @param assetId Asset Id
@@ -60,7 +60,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ```
 
 * transactionsAddress()
-```scala
+```kotlin
     /**
      * Get list of transactions where specified address has been involved
      * @param address Address
@@ -72,7 +72,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ```
 
 * blockHeight()
-```scala
+```kotlin
     /**
      * Get current Waves block-chain height
      */
@@ -80,7 +80,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun blockHeight(): Observable<HeightResponse>
 ```
 * leasingActive()
-```scala
+```kotlin
     /**
      * Active leasing transactions of account
      * @param address Address
@@ -90,7 +90,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ```
 
 * utilsTime()
-```scala
+```kotlin
     /**
      * Current Node time (UTC)
      */
@@ -99,7 +99,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
 ```
 
 * transactionsBroadcast() – IssueTransaction
-```scala
+```kotlin
     /**
      * Broadcast issue-transaction (typeId = 3)
      * @param transaction IssueTransaction with signature by privateKey
@@ -108,7 +108,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: IssueTransaction): Observable<IssueTransactionResponse>
 ```
 * transactionsBroadcast() – TransferTransaction
-```scala
+```kotlin
     /**
      * Broadcast transfer-transaction (typeId = 4)
      * @param transaction TransferTransaction with signature by privateKey
@@ -117,7 +117,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: TransferTransaction): Observable<TransferTransactionResponse>
 ```
 * transactionsBroadcast() – ReissueTransaction
-```scala
+```kotlin
     /**
      * Broadcast reissue-transaction (typeId = 5)
      * @param transaction ReissueTransaction with signature by privateKey
@@ -126,7 +126,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: ReissueTransaction): Observable<ReissueTransactionResponse>
 ```
 * transactionsBroadcast() - BurnTransaction
-```scala
+```kotlin
    /**
      * Broadcast burn-transaction (typeId = 6)
      * @param transaction BurnTransaction with signature by privateKey
@@ -135,7 +135,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: BurnTransaction): Observable<BurnTransactionResponse>
 ```
 * transactionsBroadcast() - ExchangeTransaction
-```scala
+```kotlin
     /**
      * Broadcast exchange-transaction (typeId = 7)
      * @param transaction ExchangeTransaction with signature by privateKey
@@ -144,7 +144,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: ExchangeTransaction): Observable<ExchangeTransactionResponse>
 ```
 * transactionsBroadcast() - CreateLeasingTransaction
-```scala
+```kotlin
     /**
      * Broadcast lease-transaction (typeId = 8)
      * @param transaction LeaseTransaction with signature by privateKey
@@ -153,7 +153,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: LeaseTransaction): Observable<LeaseTransactionResponse>
 ```
 * transactionsBroadcast() - CancelLeasingTransaction
-```scala
+```kotlin
    /**
      * Broadcast lease-cancel-transaction (typeId = 9)
      * @param transaction LeaseCancelTransaction with signature by privateKey
@@ -162,7 +162,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: LeaseCancelTransaction): Observable<LeaseCancelTransactionResponse>
 ```
 * transactionsBroadcast() - AliasTransaction
-```scala
+```kotlin
    /**
      * Create alias-transaction. Alias - short name for address  (typeId = 10)
      * @param transaction AliasTransaction with signature by privateKey
@@ -171,7 +171,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: AliasTransaction): Observable<AliasTransactionResponse>
 ```
 * transactionsBroadcast() - MassTransferTransaction
-```scala
+```kotlin
     /**
      * Broadcast mass-transfer-transaction (typeId = 11)
      * @param transaction MassTransferTransaction with signature by privateKey
@@ -180,7 +180,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: MassTransferTransaction): Observable<MassTransferTransactionResponse>
 ```
 * transactionsBroadcast() - DataTransaction
-```scala
+```kotlin
     /**
      * Broadcast data-transaction (typeId = 12)
      * @param transaction DataTransaction with signature by privateKey
@@ -189,7 +189,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: DataTransaction): Observable<DataTransactionResponse>
 ```
 * transactionsBroadcast() - ScriptTransaction
-```scala
+```kotlin
     /**
      * Broadcast set-script-transaction, also called address-script  (typeId = 13)
      * @param transaction SetScriptTransaction with signature by privateKey
@@ -198,7 +198,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: SetScriptTransaction): Observable<SetScriptTransactionResponse>
 ```
 * transactionsBroadcast() - SponsorshipTransaction
-```scala
+```kotlin
    /**
      * Broadcast sponsorship-transaction  (typeId = 14)
      * @param transaction SponsorshipTransaction with signature by privateKey
@@ -207,7 +207,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: SponsorshipTransaction): Observable<SponsorshipTransactionResponse>
 ```
 * transactionsBroadcast() - SetAssetScriptTransaction
-```scala
+```kotlin
     /**
      * Broadcast set-asset-script-transaction (typeId = 15)
      * @param transaction SetAssetScriptTransaction with signature by privateKey
@@ -216,7 +216,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun transactionsBroadcast(@Body transaction: SetAssetScriptTransaction): Observable<SetAssetScriptTransactionResponse>
 ```
 * transactionsBroadcast() - ScriptInvocationTransaction
-```scala
+```kotlin
     /**
      * Broadcast invoke-script-transaction (typeId = 16)
      * @param transaction InvokeScriptTransaction with signature by privateKey
