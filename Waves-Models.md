@@ -11,8 +11,6 @@ class AliasTransaction(
          */
         @SerializedName("alias") var alias: String = "")
     : BaseTransaction(CREATE_ALIAS)
-    //...
-}
 ```
 * BurnTransaction – irreversible deletes amount of some asset. It's impossible to burn WAVES with the burn transaction.
 ```kotlin
@@ -25,8 +23,6 @@ class BurnTransaction(
          * Amount of asset to burn in satoshi
          */
         @SerializedName("quantity") var quantity: Long) : BaseTransaction(BURN) {
-    // ...
-}
 ```
 * DataTransaction – stores data in account data storage of the blockchain
 ```kotlin
@@ -59,7 +55,6 @@ class DataTransaction(
         @SerializedName("data") var data: List<Data> = mutableListOf())
     : BaseTransaction(DATA) {
 
-    // ...
     
     /**
      * Data transaction a entity type.
@@ -86,18 +81,209 @@ class DataTransaction(
          */
         @SerializedName("value")
         var value: Any?) : Parcelable {
-    // ...
-    }
-}
 ```
 * ExchangeTransaction – Will available later! Matches a sell and buy orders
 * InvokeScriptTransaction – invokes functions of the dApp script
+```kotlin
+/***
+ * Invoke script transaction is a transaction that invokes functions of the dApp script.
+ * dApp contains compiled functions  developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
+ * You can invoke one of them by name with some arguments.
+ */
+class InvokeScriptTransaction(
+    /**
+     * Asset id instead Waves for transaction commission withdrawal
+     */
+    @SerializedName("feeAssetId") var feeAssetId: String? = null,
+    /**
+     * dApp – address or alias of contract with function on RIDE language
+     */
+    @SerializedName("dApp") var dApp: String,
+    /**
+     * Function name in dApp with array of arguments
+     */
+    @SerializedName("call") var call: Call? = null,
+    /**
+     * Payment for function of dApp. Now it works with only one payment.
+     */
+    @SerializedName("payment") var payment: List<Payment> = mutableListOf()
+) : BaseTransaction(SCRIPT_INVOCATION) {
+```
 * IssueTransaction – add a new asset in blockchain
+```kotlin
+/**
+ * Issue transaction add a new asset in blockchain.
+ *
+ * Issue transaction is used to give the user the possibility to issue his/her own tokens
+ * on Waves blockchain. The user can define the exact amount of the issued tokens
+ * and he can reissue more tokens later by enabling the reissuable flag (1- true).
+ *
+ * Script can be developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
+ */
+class IssueTransaction(
+    /**
+     * Name of your new asset byte length must be in [[MIN_ASSET_NAME_LENGTH],[MAX_ASSET_NAME_LENGTH]]
+     */
+    @SerializedName("name") val name: String,
+    /**
+     * Description of your new asset byte length must be in [0;[MAX_DESCRIPTION_LENGTH]]
+     */
+    @SerializedName("description") val description: String = "",
+    /**
+     * Quantity defines the total tokens supply that your asset will contain.
+     */
+    @SerializedName("quantity") val quantity: Long,
+    /**
+     * Decimals defines the number of decimals that your asset token will be divided in.
+     * Max decimals is [MAX_DECIMALS]
+     */
+    @SerializedName("decimals") val decimals: Byte,
+    /**
+     * Reissuability allows for additional tokens creation that will be added
+     * to the total token supply of asset.
+     * A non-reissuable asset will be permanently limited to the total token supply
+     * defined during the transaction.
+     */
+    @SerializedName("reissuable") val reissuable: Boolean,
+    /**
+     * A Smart Asset is an asset with an attached script that places conditions
+     * on every transaction made for the token in question.
+     * Each validation of a transaction by a Smart Asset's script increases the transaction fee
+     * by 0.004 WAVES. For example,
+     *
+     * if a regular tx is made for a Smart Asset, the cost is 0.001 + 0.004 = 0.005 WAVES.
+     * If an exchange transaction is made, the cost is 0.003 + 0.004 = 0.007 WAVES.
+     *
+     * Null - issue without script.
+     *
+     * You can update it later only if here in issue script != null.
+     * You can't update later if set script == null now
+     *
+     * You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64"
+     * Can't be empty string
+     */
+    @SerializedName("script") val script: String? = null
+) : BaseTransaction(ISSUE) {
+```
 * LeaseCancelTransaction – cancel leasing transaction
+```kotlin
+/**
+ * The cancel leasing transaction reverse [LeaseTransaction].
+ * Lease cancel transaction is used to to cancel
+ * and discontinue the WAVES leasing process to a Waves node.
+ */
+class LeaseCancelTransaction(
+        /**
+         * Id of Leasing Transaction to cancel
+         */
+        @SerializedName("leaseId") var leaseId: String = "")
+    : BaseTransaction(CANCEL_LEASING) {
+```
 * LeaseTransaction – leases amount of Waves to node operator
+```kotlin
+/**
+ * The transaction leases amount of Waves to node operator.
+ * it can be address or alias by Proof-of-Stake consensus. It will perform at non-node address.
+ * You always can reverse the any leased amount by [LeaseCancelTransaction]
+ */
+@Parcelize
+class LeaseTransaction(
+        /**
+         * Address or alias of Waves blockchain to lease
+         */
+        @SerializedName("recipient") var recipient: String,
+        /**
+         * Amount to lease of Waves in satoshi
+         */
+        @SerializedName("amount") var amount: Long)
+    : BaseTransaction(CREATE_LEASING), Parcelable {
+```
 * MassTransferTransaction – sends a lot of transactions of asset for recipients set
+```kotlin
+/**
+ * Mass-Transfer transaction sends a lot of transactions of asset for recipients set
+ *
+ * Transfer transaction is used to combine several ordinary transfer transactions
+ * that share single sender and asset ID (it has a list of recipients,
+ * and an amount to be transferred to each recipient).
+ * The maximum number of recipients in a single transaction is 100.
+ *
+ * The transfers to self are allowed, as well as zero valued transfers.
+ * In the recipients list, a recipient can occur several times, this is not considered an error.
+ *
+ * Fee depends of mass transactions count
+ * 0.001 + 0.0005 × N, N is the number of transfers inside of a transaction
+ */
+class MassTransferTransaction(
+        /**
+         * Id of transferable asset in Waves blockchain, different for main and test net
+         */
+        @SerializedName("assetId") var assetId: String?,
+        /**
+         * Additional info in Base58 converted string
+         * [0,[MAX_ATTACHMENT_SIZE]] bytes of string encoded in Base58
+         */
+        @SerializedName("attachment") var attachment: String,
+        /**
+         * Collection of recipients with amount each
+         */
+        @SerializedName("transfers") var transfers: List<Transfer> = mutableListOf())
+    : BaseTransaction(MASS_TRANSFER) {
+```
 * ReissueTransaction – used to give the ability to reissue more tokens of an asset
+```kotlin
+/**
+ * Reissue transaction is used to give the ability to reissue more tokens of an asset
+ * by specifying the amount and the asset id. Only quantity and reissuable can be new values
+ */
+class ReissueTransaction(
+        /**
+         * Id of asset that should be changed
+         */
+        @SerializedName("assetId") val assetId: String,
+        /**
+         * Quantity defines the total tokens supply that your asset will contain
+         */
+        @SerializedName("quantity") val quantity: Long,
+        /**
+         * Reissuability allows for additional tokens creation that will be added
+         * to the total token supply of asset.
+         * A non-reissuable asset will be permanently limited to the total token supply
+         * defined during the transaction.
+         */
+        @SerializedName("reissuable") val reissuable: Boolean) : BaseTransaction(REISSUE) {
+```
 * SetAssetScriptTransaction – set script to account
+```kotlin
+/**
+ * Set asset script transaction (set script to asset)
+ *
+ * You can only update script of asset, that was issued before by [IssueTransaction]
+ *
+ * An asset script is a script that is attached to an asset with a set asset script transaction.
+ * An asset with the attached script is called a smart asset.
+ * You can attach a script to an asset only during the creation of the asset.
+ * Script can be developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
+ *
+ * Smart assets are unique virtual currency tokens that may represent a tangible real-world asset,
+ * or a non-tangible ownership that can be purchased, sold, or exchanged as defined
+ * by the rules of a script on the Waves blockchain network.
+ *
+ * Only the issuer of that asset can change the asset's script.
+ */
+class SetAssetScriptTransaction(
+    /**
+     * Selected for script asset Id
+     */
+    @SerializedName("assetId") var assetId: String,
+    /**
+     * Base64 binary string with Waves Ride script
+     * You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64".
+     * Can't be empty string
+     */
+    @SerializedName("script") var script: String
+) : BaseTransaction(ASSET_SCRIPT) {
+```
 * SetScriptTransaction – set script to account
 ```kotlin
 /**
@@ -133,8 +319,6 @@ class SetScriptTransaction(
      */
     @SerializedName("script") var script: String? = null
 ) : BaseTransaction(ADDRESS_SCRIPT) {
-    // ...
-}
 ```
 * SponsorshipTransaction – moves Waves-fees for selected asset for all transfer transactions to your account
 ```kotlin
@@ -185,8 +369,6 @@ class SponsorshipTransaction(
          */
         @SerializedName("minSponsoredAssetFee") var minSponsoredAssetFee: Long?)
     : BaseTransaction(SPONSORSHIP) {
-   // ...
-}
 ```
 * TransferTransaction – sends amount of asset on address
 ```kotlin
@@ -221,8 +403,6 @@ class TransferTransaction(
      */
     @SerializedName("feeAssetId") var feeAssetId: String = ""
 ) : BaseTransaction(TRANSFER) {
-   // ...
-}
 ```
 
 All response by requests in success returns init transaction with common parameters.
