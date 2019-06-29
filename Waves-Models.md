@@ -1,7 +1,7 @@
 Models of transactions and other data transfer objects for work with Waves Services, also it is release signing data with private key
 
 ## Transactions
-### * AliasTransaction – creates short readable alias for address
+### AliasTransaction – creates short readable alias for address
 ```kotlin
 class AliasTransaction(
         /**
@@ -82,7 +82,7 @@ class DataTransaction(
         @SerializedName("value")
         var value: Any?) : Parcelable {
 ```
-### * _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
+### _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
 ### InvokeScriptTransaction – invokes functions of the dApp script
 ```kotlin
 /***
