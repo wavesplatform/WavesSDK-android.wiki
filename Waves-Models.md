@@ -12,7 +12,7 @@ class AliasTransaction(
         @SerializedName("alias") var alias: String = "")
     : BaseTransaction(CREATE_ALIAS)
 ```
-### * BurnTransaction – irreversible deletes amount of some asset. It's impossible to burn WAVES with the burn transaction.
+### BurnTransaction – irreversible deletes amount of some asset. It's impossible to burn WAVES with the burn transaction.
 ```kotlin
 class BurnTransaction(
         /**
@@ -24,7 +24,7 @@ class BurnTransaction(
          */
         @SerializedName("quantity") var quantity: Long) : BaseTransaction(BURN) {
 ```
-### * DataTransaction – stores data in account data storage of the blockchain
+### DataTransaction – stores data in account data storage of the blockchain
 ```kotlin
 /**
  * The data transaction stores data in account data storage of the blockchain.
@@ -83,7 +83,7 @@ class DataTransaction(
         var value: Any?) : Parcelable {
 ```
 ### * _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
-### * InvokeScriptTransaction – invokes functions of the dApp script
+### InvokeScriptTransaction – invokes functions of the dApp script
 ```kotlin
 /***
  * Invoke script transaction is a transaction that invokes functions of the dApp script.
@@ -161,7 +161,7 @@ InvokeScriptTransaction parameters:
         @SerializedName("value") var value: Any?
     ) : Parcelable {
 ```
-### * IssueTransaction – add a new asset in blockchain
+### IssueTransaction – add a new asset in blockchain
 ```kotlin
 /**
  * Issue transaction add a new asset in blockchain.
@@ -217,7 +217,7 @@ class IssueTransaction(
     @SerializedName("script") val script: String? = null
 ) : BaseTransaction(ISSUE) {
 ```
-### * LeaseCancelTransaction – cancel leasing transaction
+### LeaseCancelTransaction – cancel leasing transaction
 ```kotlin
 /**
  * The cancel leasing transaction reverse [LeaseTransaction].
@@ -231,7 +231,7 @@ class LeaseCancelTransaction(
         @SerializedName("leaseId") var leaseId: String = "")
     : BaseTransaction(CANCEL_LEASING) {
 ```
-### * LeaseTransaction – leases amount of Waves to node operator
+### LeaseTransaction – leases amount of Waves to node operator
 ```kotlin
 /**
  * The transaction leases amount of Waves to node operator.
@@ -250,7 +250,7 @@ class LeaseTransaction(
         @SerializedName("amount") var amount: Long)
     : BaseTransaction(CREATE_LEASING), Parcelable {
 ```
-### * MassTransferTransaction – sends a lot of transactions of asset for recipients set
+### MassTransferTransaction – sends a lot of transactions of asset for recipients set
 ```kotlin
 /**
  * Mass-Transfer transaction sends a lot of transactions of asset for recipients set
@@ -282,7 +282,7 @@ class MassTransferTransaction(
         @SerializedName("transfers") var transfers: List<Transfer> = mutableListOf())
     : BaseTransaction(MASS_TRANSFER) {
 ```
-### * ReissueTransaction – used to give the ability to reissue more tokens of an asset
+### ReissueTransaction – used to give the ability to reissue more tokens of an asset
 ```kotlin
 /**
  * Reissue transaction is used to give the ability to reissue more tokens of an asset
@@ -305,7 +305,7 @@ class ReissueTransaction(
          */
         @SerializedName("reissuable") val reissuable: Boolean) : BaseTransaction(REISSUE) {
 ```
-### * SetAssetScriptTransaction – set script to account
+### SetAssetScriptTransaction – set script to account
 ```kotlin
 /**
  * Set asset script transaction (set script to asset)
@@ -336,7 +336,7 @@ class SetAssetScriptTransaction(
     @SerializedName("script") var script: String
 ) : BaseTransaction(ASSET_SCRIPT) {
 ```
-### * SetScriptTransaction – set script to account
+### SetScriptTransaction – set script to account
 ```kotlin
 /**
  * Script transactions (set script to account) allow you to extend the available functionality
@@ -372,7 +372,7 @@ class SetScriptTransaction(
     @SerializedName("script") var script: String? = null
 ) : BaseTransaction(ADDRESS_SCRIPT) {
 ```
-### * SponsorshipTransaction – moves Waves-fees for selected asset for all transfer transactions to your account
+### SponsorshipTransaction – moves Waves-fees for selected asset for all transfer transactions to your account
 ```kotlin
 /**
  * Sponsorship transaction (or is Autonomous Assets)
@@ -422,7 +422,7 @@ class SponsorshipTransaction(
         @SerializedName("minSponsoredAssetFee") var minSponsoredAssetFee: Long?)
     : BaseTransaction(SPONSORSHIP) {
 ```
-### * TransferTransaction – sends amount of asset on address
+### TransferTransaction – sends amount of asset on address
 ```kotlin
 /**
  * Transfer transaction sends amount of asset on address.
