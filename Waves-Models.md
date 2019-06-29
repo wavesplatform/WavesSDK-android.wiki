@@ -109,6 +109,58 @@ class InvokeScriptTransaction(
     @SerializedName("payment") var payment: List<Payment> = mutableListOf()
 ) : BaseTransaction(SCRIPT_INVOCATION) {
 ```
+InvokeScriptTransaction parameters:
+```kotlin
+    /**
+     * Payment for function of dApp. Now it works with only one payment.
+     */
+    @Parcelize
+    class Payment(
+        /**
+         * Amount in satoshi
+         */
+        @SerializedName("amount") var amount: Long,
+        /**
+         * Asset Id in Waves blockchain
+         */
+        @SerializedName("assetId") var assetId: String? = null
+    ) : Parcelable
+
+    /**
+     * Call the function from dApp (address or alias) with typed arguments
+     */
+    @Parcelize
+    class Call(
+        /**
+         * Function unique name
+         */
+        @SerializedName("function") var function: String,
+        /**
+         * List of arguments
+         */
+        @SerializedName("args") var args: List<Arg> = mutableListOf()
+    ) : Parcelable
+
+    /**
+     * Arguments for the [Call.function] in [Call]
+     */
+    class Arg(
+        /**
+         * Type can be of four types - integer(0), boolean(1), binary(2) and string(3).
+         */
+        @SerializedName("type") var type: String?,
+        /**
+         * Argument value can be one of four types:
+         * [Long] for integer(0),
+         * [Boolean] for boolean(1),
+         * [String] for binary(2)
+         * and [String] string(3). You can use "base64:binaryString" and just "binaryString". Can't be empty string
+         *
+         * And it depends on type.
+         */
+        @SerializedName("value") var value: Any?
+    ) : Parcelable {
+```
 * IssueTransaction – add a new asset in blockchain
 ```kotlin
 /**
