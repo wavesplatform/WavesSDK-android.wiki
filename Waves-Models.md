@@ -2,7 +2,32 @@ Models of transactions and other data transfer objects for work with Waves Servi
 
 ## Transactions
 * AliasTransaction – creates short readable alias for address
+```kotlin
+class AliasTransaction(
+        /**
+         * Alias, short name for address in Waves blockchain.
+         * Alias bytes must be in [4;30]
+         * Alphabet: -.0123456789@_abcdefghijklmnopqrstuvwxyz
+         */
+        @SerializedName("alias") var alias: String = "")
+    : BaseTransaction(CREATE_ALIAS)
+    //...
+}
+```
 * BurnTransaction – irreversible deletes amount of some asset. It's impossible to burn WAVES with the burn transaction.
+```kotlin
+class BurnTransaction(
+        /**
+         * Id of burnable asset in Waves blockchain, different for main and test net
+         */
+        @SerializedName("assetId") val assetId: String,
+        /**
+         * Amount of asset to burn in satoshi
+         */
+        @SerializedName("quantity") var quantity: Long) : BaseTransaction(BURN) {
+    // ...
+}
+```
 * DataTransaction – stores data in account data storage of the blockchain
 * ExchangeTransaction – Will available later! Matches a sell and buy orders
 * InvokeScriptTransaction – invokes functions of the dApp script
