@@ -99,8 +99,131 @@ class DataTransaction(
 * ReissueTransaction – used to give the ability to reissue more tokens of an asset
 * SetAssetScriptTransaction – set script to account
 * SetScriptTransaction – set script to account
+```kotlin
+/**
+ * Script transactions (set script to account) allow you to extend the available functionality
+ * of the standard Waves application. One of the uses of script transaction
+ * is creating a multi-signature wallet. Script can be developed
+ * with [Waves Ride IDE]({https://ide.wavesplatform.com/)
+ *
+ * An account with the attached script is called a smart account.
+ *
+ * You can also cancel the active script transaction. You must send transaction with null script.
+ *
+ * Before you start, please keep in mind.
+ * We do not recommend you submit script transactions unless you are an experienced user.
+ *
+ * !!! Errors can lead to permanent loss of access to your account.
+ *
+ * Set script transaction is used to setup an smart account,
+ * The account needs to issue Set script transaction which contains the predicate.
+ * Upon success, every outgoing transaction will be validated not by the default mechanism
+ * of signature validation, but according to the predicate logic.
+ *
+ * Account script can be changed or cleared if the script installed allows
+ * the new set script transaction to process. The set script transaction can be changed
+ * by another set script transaction call unless it’s prohibited by a previous set script.
+ */
+class SetScriptTransaction(
+    /**
+     * Base64 binary string with Waves Ride script
+     * Null for cancel script. Watch out about commissions on set and cancel script
+     * You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64".
+     * Can't be empty string
+     */
+    @SerializedName("script") var script: String? = null
+) : BaseTransaction(ADDRESS_SCRIPT) {
+    // ...
+}
+```
 * SponsorshipTransaction – moves Waves-fees for selected asset for all transfer transactions to your account
+```kotlin
+/**
+ * Sponsorship transaction (or is Autonomous Assets)
+ * moves Waves-fees for selected asset for all transfer transactions
+ * to your account.
+ *
+ * Sponsorship transaction is used to set a transaction fee nominated in an asset.
+ * However, node owners need to explicitly allow transaction fees in the asset
+ * by manually editing node configuration file.
+ * Otherwise, node won't be able to mine a block with these transactions.
+ *
+ * The sponsorship could be set for an asset. In this case miner will receive fee in waves
+ * for the processing of transactions, the fee of which is nominated in sponsored asset.
+ *
+ * After this transaction is confirmed, it becomes possible to use this asset
+ * as a fee (automatically for all miners). When transaction with fee in sponsored fee
+ * asset appears any miner just puts it to forged block.
+ * Instead of just transferring fee asset to miner's balance blockchain does a bit different thing:
+ * It automatically moves fee asset to sponsor's (issuer's) account
+ * and transfers standard transaction cost in WAVES from sponsor's to miner's accounts.
+ * In fact two miners will receive these WAVES because of NG 40/60 fee distributions.
+ *
+ * Example:
+ * I issue my own asset - Super Coin. I want others to use super coin as a fee.
+ * I create SponsorshipTransaction(asset="Super Coin's id", sponsored=true, transactionFee=0.1).
+ * Then I put 100 waves to my account. Now anyone can create Transfer transaction
+ * with 0.1 super coin as a fee. Someone creates transaction with fee = 0.1 super coin,
+ * as a result I get 0.1 super coin on my account, and miners get 0.001 waves from my account.
+ * Since I have 100 waves, users can do 100000 transaction until
+ * the deposit will be fully transferred to miners,
+ * at this moment I will have 10000 super coins from fees.
+ * When deposit is gone no new transactions with super coin fees can be made.
+ *
+ * Only the issuer of an asset can set up sponsorship.
+ * The sponsorship is set by giving the rate at which fee in an asset is converted to Waves.
+ *
+ * For cancel send with minSponsoredAssetFee == 0
+ */
+class SponsorshipTransaction(
+        /**
+         * Selected asset Id
+         */
+        @SerializedName("assetId") var assetId: String,
+        /**
+         * Min sponsored asset fee. If "0" Sponsorship will be cancelled
+         */
+        @SerializedName("minSponsoredAssetFee") var minSponsoredAssetFee: Long?)
+    : BaseTransaction(SPONSORSHIP) {
+   // ...
+}
+```
 * TransferTransaction – sends amount of asset on address
+```kotlin
+/**
+ * Transfer transaction sends amount of asset on address.
+ * It is used to transfer a specific amount of an asset (WAVES by default)
+ * to the recipient (by address or alias).
+ */
+class TransferTransaction(
+    /**
+     * Id of transferable asset in Waves blockchain, different for main and test net
+     */
+    @SerializedName("assetId") var assetId: String,
+    /**
+     * Address or alias of Waves blockchain
+     */
+    @SerializedName("recipient") var recipient: String,
+    /**
+     * Amount of Waves in satoshi
+     */
+    @SerializedName("amount") var amount: Long,
+    /**
+     * Fee for transaction in satoshi
+     */
+    fee: Long,
+    /**
+     * Additional info [0,[MAX_ATTACHMENT_SIZE]] bytes of string encoded in Base58
+     */
+    @SerializedName("attachment") var attachment: String?,
+    /**
+     * Asset id instead Waves for transaction commission withdrawal
+     */
+    @SerializedName("feeAssetId") var feeAssetId: String = ""
+) : BaseTransaction(TRANSFER) {
+   // ...
+}
+```
 
 All response by requests in success returns init transaction with common parameters.
 ```scala
