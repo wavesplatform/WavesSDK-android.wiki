@@ -1,6 +1,6 @@
 Models of transactions and other data transfer objects for work with Waves Services, also it is release signing data with private key
 
-## Transactions
+# Transactions
 ### AliasTransaction – creates short readable alias for address
 ```kotlin
 class AliasTransaction(
@@ -542,8 +542,87 @@ All response by requests in success returns init transaction with common paramet
     }
 ```
 
-## Matcher Requests
+# Matcher Requests
 * CreateOrderRequest – create a order to DEX-matcher, decentralized exchange of Waves
+```kotlin
+/**
+ * Create Order Request to DEX-matcher, decentralized exchange of Waves.
+ * It collects orders from users who created CreateOrderRequest,
+ * matches and sends it to blockchain it by Exchange transactions.
+ */
+data class CreateOrderRequest(
+        /**
+         * Matcher Public Key, available in MatcherService.matcherPublicKey() for DEX
+         */
+        @SerializedName("matcherPublicKey") var matcherPublicKey: String = "",
+        /**
+         * Account public key of the sender in Base58
+         */
+        @SerializedName("senderPublicKey") var senderPublicKey: String = "",
+        /**
+         * Exchangeable pair. We sell or buy always amount asset and we always give price asset
+         */
+        @SerializedName("assetPair") var assetPair: OrderBookResponse.PairResponse = OrderBookResponse.PairResponse(),
+        /**
+         * Order type buy(0) or sell(1)
+         */
+        @SerializedName("orderType") var orderType: Int = 0,
+        /**
+         * Price for amount
+         */
+        @SerializedName("price") var price: Long = 0L,
+        /**
+         * Amount of Waves in satoshi
+         */
+        @SerializedName("amount") var amount: Long = 0L,
+        /**
+         * Unix time of sending of transaction to blockchain
+         */
+        @SerializedName("timestamp") var timestamp: Long = WavesSdk.getEnvironment().getTime(),
+        /**
+         * Unix time of expiration of transaction
+         */
+        @SerializedName("expiration") var expiration: Long = 0L,
+        /**
+         * Amount matcher fee of Waves in satoshi
+         */
+        @SerializedName("matcherFee") var matcherFee: Long = 300000,
+        /**
+         * Version number of the data structure of the transaction.
+         * The value has to be equal to 2
+         */
+        @SerializedName("version") var version: Int = WavesConstants.VERSION,
+        /**
+         * If the array is empty, then S= 3. If the array is not empty,
+         * then S = 3 + 2 × N + (P1 + P2 + ... + Pn), where N is the number of proofs in the array,
+         * Pn is the size on N-th proof in bytes.
+         * The maximum number of proofs in the array is 8. The maximum size of each proof is 64 bytes
+         */
+        @SerializedName("proofs") var proofs: MutableList<String?>? = null
+) {
+```
 * CancelOrderRequest – cancel the order in DEX-matcher
+```kotlin
+/**
+ * Cancel Order Request in DEX-matcher, decentralized exchange of Waves.
+ *
+ * It collects orders from users who created CreateOrderRequest,
+ * matches and sends it to blockchain it by Exchange transactions.
+ */
+class CancelOrderRequest(
+        /**
+         * Order Id of order to cancel
+         */
+        @SerializedName("orderId") var orderId: String = "",
+        /**
+         * Sender address or alias
+         */
+        @SerializedName("sender") var sender: String = "",
+        /**
+         * Order signature by account private key
+         */
+        @SerializedName("signature") var signature: String? = null
+) {
+```
 
 
