@@ -1,6 +1,28 @@
 Models of transactions and other data transfer objects for work with Waves Services, also it is release signing data with private key
 
 # Transactions
+
+There are a total of 16 transactions of the Waves platform. There is no exchange-transaction in this implementation. It will available soon. Also there is no genesis-transaction it is the first transaction in blockchain and deprecated payment-transaction.
+
+```kotlin
+        const val GENESIS = 1 // Not using
+        const val PAYMENT = 2 // Not using
+        const val ISSUE = 3
+        const val TRANSFER = 4
+        const val REISSUE = 5
+        const val BURN = 6
+        const val EXCHANGE = 7
+        const val CREATE_LEASING = 8
+        const val CANCEL_LEASING = 9
+        const val CREATE_ALIAS = 10
+        const val MASS_TRANSFER = 11
+        const val DATA = 12
+        const val ADDRESS_SCRIPT = 13
+        const val SPONSORSHIP = 14
+        const val ASSET_SCRIPT = 15
+        const val SCRIPT_INVOCATION = 16
+```
+
 ### AliasTransaction – creates short readable alias for address
 ```kotlin
 class AliasTransaction(
