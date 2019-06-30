@@ -27,31 +27,41 @@ There are a total of 16 transactions of the Waves platform. There is no exchange
         const val SCRIPT_INVOCATION = 16
 ```
 
-
-
-### AliasTransaction – creates short readable alias for address
+### TransferTransaction – sends amount of asset on address
 ```kotlin
-class AliasTransaction(
-        /**
-         * Alias, short name for address in Waves blockchain.
-         * Alias bytes must be in [4;30]
-         * Alphabet: -.0123456789@_abcdefghijklmnopqrstuvwxyz
-         */
-        @SerializedName("alias") var alias: String = "")
-    : BaseTransaction(CREATE_ALIAS)
+/**
+ * Transfer transaction sends amount of asset on address.
+ * It is used to transfer a specific amount of an asset (WAVES by default)
+ * to the recipient (by address or alias).
+ */
+class TransferTransaction(
+    /**
+     * Id of transferable asset in Waves blockchain, different for main and test net
+     */
+    @SerializedName("assetId") var assetId: String,
+    /**
+     * Address or alias of Waves blockchain
+     */
+    @SerializedName("recipient") var recipient: String,
+    /**
+     * Amount of Waves in satoshi
+     */
+    @SerializedName("amount") var amount: Long,
+    /**
+     * Fee for transaction in satoshi
+     */
+    fee: Long,
+    /**
+     * Additional info [0,[MAX_ATTACHMENT_SIZE]] bytes of string encoded in Base58
+     */
+    @SerializedName("attachment") var attachment: String?,
+    /**
+     * Asset id instead Waves for transaction commission withdrawal
+     */
+    @SerializedName("feeAssetId") var feeAssetId: String = ""
+) : BaseTransaction(TRANSFER) {
 ```
-### BurnTransaction – irreversible deletes amount of some asset. It's impossible to burn WAVES with the burn transaction.
-```kotlin
-class BurnTransaction(
-        /**
-         * Id of burnable asset in Waves blockchain, different for main and test net
-         */
-        @SerializedName("assetId") val assetId: String,
-        /**
-         * Amount of asset to burn in satoshi
-         */
-        @SerializedName("quantity") var quantity: Long) : BaseTransaction(BURN) {
-```
+
 ### DataTransaction – stores data in account data storage of the blockchain
 ```kotlin
 /**
@@ -110,7 +120,7 @@ class DataTransaction(
         @SerializedName("value")
         var value: Any?) : Parcelable {
 ```
-### _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
+
 ### InvokeScriptTransaction – invokes functions of the dApp script
 ```kotlin
 /***
@@ -189,6 +199,35 @@ InvokeScriptTransaction parameters:
         @SerializedName("value") var value: Any?
     ) : Parcelable {
 ```
+
+### AliasTransaction – creates short readable alias for address
+
+```kotlin
+class AliasTransaction(
+        /**
+         * Alias, short name for address in Waves blockchain.
+         * Alias bytes must be in [4;30]
+         * Alphabet: -.0123456789@_abcdefghijklmnopqrstuvwxyz
+         */
+        @SerializedName("alias") var alias: String = "")
+    : BaseTransaction(CREATE_ALIAS)
+```
+### BurnTransaction – irreversible deletes amount of some asset. It's impossible to burn WAVES with the burn transaction.
+
+```kotlin
+class BurnTransaction(
+        /**
+         * Id of burnable asset in Waves blockchain, different for main and test net
+         */
+        @SerializedName("assetId") val assetId: String,
+        /**
+         * Amount of asset to burn in satoshi
+         */
+        @SerializedName("quantity") var quantity: Long) : BaseTransaction(BURN) {
+```
+
+### _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
+
 ### IssueTransaction – add a new asset in blockchain
 ```kotlin
 /**
@@ -450,40 +489,7 @@ class SponsorshipTransaction(
         @SerializedName("minSponsoredAssetFee") var minSponsoredAssetFee: Long?)
     : BaseTransaction(SPONSORSHIP) {
 ```
-### TransferTransaction – sends amount of asset on address
-```kotlin
-/**
- * Transfer transaction sends amount of asset on address.
- * It is used to transfer a specific amount of an asset (WAVES by default)
- * to the recipient (by address or alias).
- */
-class TransferTransaction(
-    /**
-     * Id of transferable asset in Waves blockchain, different for main and test net
-     */
-    @SerializedName("assetId") var assetId: String,
-    /**
-     * Address or alias of Waves blockchain
-     */
-    @SerializedName("recipient") var recipient: String,
-    /**
-     * Amount of Waves in satoshi
-     */
-    @SerializedName("amount") var amount: Long,
-    /**
-     * Fee for transaction in satoshi
-     */
-    fee: Long,
-    /**
-     * Additional info [0,[MAX_ATTACHMENT_SIZE]] bytes of string encoded in Base58
-     */
-    @SerializedName("attachment") var attachment: String?,
-    /**
-     * Asset id instead Waves for transaction commission withdrawal
-     */
-    @SerializedName("feeAssetId") var feeAssetId: String = ""
-) : BaseTransaction(TRANSFER) {
-```
+
 All response by requests in success returns init transaction with common parameters.
 ```kotlin
     /**
