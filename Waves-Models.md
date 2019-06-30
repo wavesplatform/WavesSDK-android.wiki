@@ -225,9 +225,6 @@ class BurnTransaction(
          */
         @SerializedName("quantity") var quantity: Long) : BaseTransaction(BURN) {
 ```
-
-### _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
-
 ### IssueTransaction – add a new asset in blockchain
 ```kotlin
 /**
@@ -489,6 +486,7 @@ class SponsorshipTransaction(
         @SerializedName("minSponsoredAssetFee") var minSponsoredAssetFee: Long?)
     : BaseTransaction(SPONSORSHIP) {
 ```
+### _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
 
 All response by requests in success returns init transaction with common parameters.
 ```kotlin
