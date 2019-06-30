@@ -176,4 +176,4 @@ private fun transactionsBroadcast() {
 
 7. You can find your transaction in [Explorer](https://wavesexplorer.com) by id.
 
-8. Basically that's it 😎 You can find other [transactions](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
+8. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
