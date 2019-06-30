@@ -4,7 +4,7 @@ Models of transactions and other data transfer objects for work with Waves Servi
 
 All information sends to the blockchain by transactions signed by the sender's private key. Transactions are validates by node owner for correctness of data, commission and signature. After it transaction writes to block by miners.
 
-Find another methods of the node available in [Node-Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service)
+Find full methods list of the Node available in [Node-Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service)
 
 There are a total of 16 transactions of the Waves platform. There is no exchange-transaction in this implementation. It will available soon. Also there is no genesis-transaction it is the first transaction in blockchain and deprecated payment-transaction.
 
