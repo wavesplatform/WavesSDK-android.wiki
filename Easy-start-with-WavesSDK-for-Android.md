@@ -6,11 +6,37 @@ All source-code available in [example-module](https://github.com/wavesplatform/W
 dependencies {
     // ...
     // Check last version at https://search.maven.org/artifact/com.wavesplatform
-    implementation 'com.wavesplatform:mobile-sdk-android:1.0.0'
+    implementation 'com.wavesplatform:mobile-sdk-android:0.0.1'
     // If you will use Waves Rx service method
     implementation 'io.reactivex.rxjava2:rxjava:2.2.7'
     // ...
 }
+```
+1-a. Or you can add wavesplatform-release.aar-file to your app
+from [here](https://github.com/wavesplatform/WavesSDK-android/releases) to app/libs
+```groovy
+dependencies {
+    // ...
+    implementation(name:'wavesplatform-release', ext:'aar')
+    // If you will use Waves Rx service method
+    implementation 'io.reactivex.rxjava2:rxjava:2.2.7'
+    // ...
+}
+```
+And add libs to your project in root/build.gradle
+```groovy
+    //...
+    allprojects {
+        repositories {
+            google()
+            jcenter()
+            flatDir {
+                dirs 'libs'
+            }
+            //...
+        }
+    }
+    //...
 ```
 
 2. Add uses-permission about Internet in "app/src/main/manifest.xml" - file of project
