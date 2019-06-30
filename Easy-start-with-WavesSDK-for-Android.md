@@ -1,6 +1,6 @@
 All source-code available in [example-module](https://github.com/wavesplatform/WavesSDK-android/tree/master/example/src/main/java/com/mysite/mywavesapplication)
 
-1. Add waves and in necessary Rx-Java libs to your app-project in "app/build.gradle" - file
+1. (A) Add waves and in necessary Rx-Java libs to your app-project in "app/build.gradle" - file
 
 ```groovy
 dependencies {
@@ -12,7 +12,7 @@ dependencies {
     // ...
 }
 ```
-1-a. Or you can add wavesplatform-release.aar-file to your app
+1. (B) Or you can add wavesplatform-release.aar-file to your app
 from [here](https://github.com/wavesplatform/WavesSDK-android/releases) to app/libs
 ```groovy
 dependencies {
