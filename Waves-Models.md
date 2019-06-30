@@ -2,6 +2,9 @@ Models of transactions and other data transfer objects for work with Waves Servi
 
 # Transactions
 
+
+All information sends to the blockchain by transactions signed by the sender's private key. Transactions are validates by node owner for correctness of data, commission and signature. After it transaction writes to block by miners.
+
 There are a total of 16 transactions of the Waves platform. There is no exchange-transaction in this implementation. It will available soon. Also there is no genesis-transaction it is the first transaction in blockchain and deprecated payment-transaction.
 
 ```kotlin
@@ -22,6 +25,8 @@ There are a total of 16 transactions of the Waves platform. There is no exchange
         const val ASSET_SCRIPT = 15
         const val SCRIPT_INVOCATION = 16
 ```
+
+
 
 ### AliasTransaction – creates short readable alias for address
 ```kotlin
