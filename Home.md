@@ -6,7 +6,7 @@
 
 ## Easy start with WavesSDK
 * [Android](https://github.com/wavesplatform/WavesSDK-android/wiki/Easy-start-with-WavesSDK-for-Android)
-* [iOS](https://github.com/wavesplatform/WavesSDK-iOS)
+* [iOS](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Easy-start-with-WavesSDK-for-iOS)
 
 ## Library contains 3 main parts:
 
