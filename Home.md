@@ -10,7 +10,7 @@
 
 ## Library contains 3 main parts:
 
-* [Waves Crypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Mobile-Waves-Crypto) – section responsible for generating seed-phrases, converting it into public and private keys, obtaining address, verifying, translating bytes into a string and reverse, signing the data with a private key and other. All things that prepare to interact with crypto part of blockchain
+* [Waves Crypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Crypto) – section responsible for generating seed-phrases, converting it into public and private keys, obtaining address, verifying, translating bytes into a string and reverse, signing the data with a private key and other. All things that prepare to interact with crypto part of blockchain
 * [Waves Models](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Models) – models of transactions and other data transfer objects for work with Waves Services, also it is release signing data with private key
 * [Waves Services](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Services) – net services for sending transactions and getting data from blockchain
 
