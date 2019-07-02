@@ -6,7 +6,7 @@ All source-code available in [example-module](https://github.com/wavesplatform/W
 dependencies {
     // ...
     // Check last version at https://search.maven.org/artifact/com.wavesplatform
-    implementation 'com.wavesplatform:mobile-sdk-android:0.0.1'
+    implementation 'com.wavesplatform:android-sdk:0.0.1'
     // If you will use Waves Rx service method
     implementation 'io.reactivex.rxjava2:rxjava:2.2.7'
     // ...
