@@ -22,7 +22,7 @@ The full list of the Data service methods is available at [Data Service Swagger]
 * assets()
 ```kotlin
     /**
-     * Get asset info by asset ID
+     * Get a list of assets info from a list of IDs
      */
     @GET("v0/assets")
     fun assets(@Query("ids") ids: List<String?>): Observable<AssetsInfoResponse>
