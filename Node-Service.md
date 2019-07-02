@@ -5,14 +5,14 @@ For users, it looks like a normal Internet service on client-server principle. E
 The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html)
 
 ## Methods list:
-* wavesBalance()
+* addressesBalance()
 ```kotlin
     /**
      * Account's Waves balance
      * @param address Address
      */
     @GET("addresses/balance/{address}")
-    fun wavesBalance(@Path("address") address: String?): Observable<WavesBalanceResponse>
+    fun addressesBalance(@Path("address") address: String?): Observable<WavesBalanceResponse>
 ```
 
 * scriptInfo()
@@ -35,7 +35,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     fun assetsBalance(@Path("address") address: String?): Observable<AssetBalancesResponse>
 ```
 
-* addressBalance()
+* assetsBalance()
 ```kotlin
     /**
      * Account's assetId balance by address
@@ -43,7 +43,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
      * @param assetId AssetId
      */
     @GET("assets/balance/{address}/{assetId}")
-    fun addressBalance(
+    fun assetsBalance(
             @Path("address") address: String?,
             @Path("assetId") assetId: String?
     ): Observable<AddressAssetBalanceResponse>
