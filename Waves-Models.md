@@ -30,7 +30,7 @@ There are a total of 16 transactions of the Waves platform. There is no exchange
 ### TransferTransaction – sends amount of asset on address
 ```kotlin
 /**
- * Transfer transaction sends amount of asset on address.
+ * The Transfer transaction sends amount of asset on address.
  * It is used to transfer a specific amount of an asset (WAVES by default)
  * to the recipient (by address or alias).
  */
@@ -44,7 +44,7 @@ class TransferTransaction(
      */
     @SerializedName("recipient") var recipient: String,
     /**
-     * Amount of Waves in satoshi
+     * Amount of asset in satoshi
      */
     @SerializedName("amount") var amount: Long,
     /**
@@ -62,7 +62,7 @@ class TransferTransaction(
 ) : BaseTransaction(TRANSFER) {
 ```
 
-### DataTransaction – stores data in account data storage of the blockchain
+### The DataTransaction – stores data in account data storage of the blockchain
 ```kotlin
 /**
  * The data transaction stores data in account data storage of the blockchain.
@@ -95,17 +95,17 @@ class DataTransaction(
 
     
     /**
-     * Data transaction a entity type.
+     * Data of Data transaction.
      */
     class Data(
         /**
-         * Data transaction key
+         * Key of data of Data transaction
          */
         @SerializedName("key")
         var key: String?,
 
         /**
-         * Data transaction type can be only "string", "boolean", "integer", "binary"
+         * Type of data of Data transaction type can be only "string", "boolean", "integer", "binary"
          */
         @SerializedName("type")
         var type: String?,
@@ -123,10 +123,11 @@ class DataTransaction(
 
 ### InvokeScriptTransaction – invokes functions of the dApp script
 ```kotlin
-/***
+/**
  * Invoke script transaction is a transaction that invokes functions of the dApp script.
  * dApp contains compiled functions  developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
  * You can invoke one of them by name with some arguments.
+ * [dApp creation Wiki]({https://docs.wavesplatform.com/en/smart-contracts/writing-dapps.html)
  */
 class InvokeScriptTransaction(
     /**
@@ -142,7 +143,7 @@ class InvokeScriptTransaction(
      */
     @SerializedName("call") var call: Call? = null,
     /**
-     * Payment for function of dApp. Now it works with only one payment.
+     * Payments for function of dApp. Now it works with only one payment.
      */
     @SerializedName("payment") var payment: List<Payment> = mutableListOf()
 ) : BaseTransaction(SCRIPT_INVOCATION) {
@@ -354,7 +355,7 @@ class MassTransferTransaction(
  */
 class ReissueTransaction(
         /**
-         * Id of asset that should be changed
+         * Id of your asset that should be changed
          */
         @SerializedName("assetId") val assetId: String,
         /**
@@ -389,13 +390,14 @@ class ReissueTransaction(
  */
 class SetAssetScriptTransaction(
     /**
-     * Selected for script asset Id
+     * Selected your asset Id for script
      */
     @SerializedName("assetId") var assetId: String,
     /**
      * Base64 binary string with Waves Ride script
      * You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64".
      * Can't be empty string
+     * You can set asset script only on your asset
      */
     @SerializedName("script") var script: String
 ) : BaseTransaction(ASSET_SCRIPT) {
@@ -477,7 +479,7 @@ class SetScriptTransaction(
  */
 class SponsorshipTransaction(
         /**
-         * Selected asset Id
+         * Selected your asset Id for sponsorship
          */
         @SerializedName("assetId") var assetId: String,
         /**
@@ -510,6 +512,7 @@ All response by requests in success returns init transaction with common paramet
     /**
      * A transaction fee is a fee that an account owner pays to send a transaction.
      * Transaction fee in WAVELET
+     * [Wiki about Fee](https://docs.wavesplatform.com/en/blockchain/transaction-fee.html)
      */
     @SerializedName("fee")
     var fee: Long = 0L
