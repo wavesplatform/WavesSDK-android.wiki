@@ -46,7 +46,7 @@ The full list of matcher methods is available at [Matcher Service Swagger](https
 * orderBook()
 ```kotlin
     /**
-     * Get orderbook for a given asset pair
+     * Get orderbook for a given Asset Pair
      */
     @GET("matcher/orderbook/{amountAsset}/{priceAsset}")
     fun orderBook(
