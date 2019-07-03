@@ -173,6 +173,7 @@ private fun transactionsBroadcast() {
             }))
 }
 ```
+Other examples of transactions available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt)
 
 7. You can find your transaction in [Explorer](https://wavesexplorer.com) by id.
 
