@@ -602,9 +602,9 @@ data class CreateOrderRequest(
          */
         @SerializedName("assetPair") var assetPair: OrderBookResponse.PairResponse = OrderBookResponse.PairResponse(),
         /**
-         * Order type buy(0) or sell(1)
+         * Order type "buy" or "sell"
          */
-        @SerializedName("orderType") var orderType: Int = 0,
+        @SerializedName("orderType") var orderType: String = "buy",
         /**
          * Price for amount
          */
