@@ -4,6 +4,8 @@ For users, it looks like a normal Internet service on client-server principle. E
 
 The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html)
 
+All code of Node Service available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/net/service/NodeService.kt)
+
 ## Methods list:
 * addressesBalance()
 ```kotlin
