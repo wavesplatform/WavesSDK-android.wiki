@@ -2,6 +2,8 @@ It is matcher for DEX, decentralized exchange of Waves. It collects orders from 
 
 The full list of matcher methods is available at [Matcher Service Swagger](https://matcher.wavesplatform.com/api-docs/index.html#/matcher)
 
+All code of Matcher Service available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/net/service/MatcherService.kt)
+
 ## Methods list:
 * createOrder()
 ```kotlin
