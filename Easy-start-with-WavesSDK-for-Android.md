@@ -75,7 +75,7 @@ class App : Application() {
 }
 ```
 
-4. Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in WavesCrypto.
+4. Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Crypto).
 
 ```java
 fun seedPhraseGeneration() {
