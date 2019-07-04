@@ -1,4 +1,4 @@
-Collection of functions to work with Waves basic types and crypto primitives used by Waves.
+Collection of functions to work with Waves basic types and crypto primitives used by Waves. All code available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/crypto/WavesCrypto.kt)
 
 ## Main definitions
 
