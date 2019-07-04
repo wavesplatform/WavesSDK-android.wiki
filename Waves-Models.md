@@ -269,8 +269,8 @@ InvokeScriptTransaction parameters:
          * Argument value can be one of four types:
          * [Long] for integer(0),
          * [Boolean] for boolean(1),
-         * [String] for binary(2)
-         * and [String] string(3). You can use "base64:binaryString" and just "binaryString". Can't be empty string
+         * [String] for binary(2)  You can use "base64:binaryString" and just "binaryString". Can't be empty string
+         * and [String] string(3).
          *
          * And it depends on type.
          */
@@ -617,15 +617,15 @@ data class CreateOrderRequest(
          */
         @SerializedName("price") var price: Long = 0L,
         /**
-         * Amount of Waves in satoshi
+         * Amount of asset in satoshi
          */
         @SerializedName("amount") var amount: Long = 0L,
         /**
-         * Unix time of sending of transaction to blockchain
+         * Unix time of sending of transaction to blockchain, must be in current time +/- 1.5 hour
          */
         @SerializedName("timestamp") var timestamp: Long = WavesSdk.getEnvironment().getTime(),
         /**
-         * Unix time of expiration of transaction
+         * Unix time of expiration of transaction to blockchain
          */
         @SerializedName("expiration") var expiration: Long = 0L,
         /**
