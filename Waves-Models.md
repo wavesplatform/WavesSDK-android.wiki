@@ -647,29 +647,25 @@ data class CreateOrderRequest(
 ) {
 ```
 * CancelOrderRequest – cancel the order in DEX-matcher
-```swift
+```kotlin
 /**
-      Cancel Order Request in DEX-matcher, decentralized exchange of Waves.
-
-      It collects orders from users who created CreateOrderRequest,
-      matches and sends it to blockchain it by Exchange transactions.
-     */
-    struct CancelOrder {
+ * Cancel Order Request in DEX-matcher, decentralized exchange of Waves.
+ *
+ * It collects orders from users who created CreateOrderRequest,
+ * matches and sends it to blockchain it by Exchange transactions.
+ */
+class CancelOrderRequest(
         /**
-          Order Id of order to cancel
+         * Order Id of order to cancel
          */
-        public let orderId: String
-
+        @SerializedName("orderId") var orderId: String = "",
         /**
-          Order signature by account private key
+         * Sender address or alias
          */
-        public let signature: String
-
+        @SerializedName("sender") var sender: String = "",
         /**
-          Account public key of the sender in Base58
+         * Order signature by account private key
          */
-        public let senderPublicKey: String
-
-        public let amountAsset: String
-        public let priceAsset: String
+        @SerializedName("signature") var signature: String? = null
+) {
 ```
