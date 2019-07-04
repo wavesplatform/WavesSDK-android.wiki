@@ -1,5 +1,7 @@
 Models of transactions and other data transfer objects for work with Waves Services, also it is release signing data with private key. It contains transactions and matcher requests
 
+Code of requests and responses available [here](https://github.com/wavesplatform/WavesSDK-android/tree/master/wavesplatform/src/main/java/com/wavesplatform/sdk/model)
+
 # Transactions
 
 All information sends to the blockchain by transactions signed by the sender's private key. Transactions are validates by node owner for correctness of data, commission and signature. After it transaction writes to block by miners.
