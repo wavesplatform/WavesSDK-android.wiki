@@ -99,18 +99,7 @@ There are a total of 16 transactions of the Waves platform. There is no exchange
      * @param seed Seed-phrase
      */
     open fun sign(seed: String): String {
-        if (senderPublicKey == "") {
-            senderPublicKey = WavesCrypto.publicKey(seed)
-        }
-        if (timestamp == 0L) {
-            timestamp = WavesSdk.getEnvironment().getTime()
-        }
-        if (fee == 0L) {
-            fee = WavesConstants.WAVES_MIN_FEE
-        }
-        proofs.clear()
-        val signature = getSignedStringWithSeed(seed)
-        proofs.add(signature)
+        // ...
         return signature
     }
 ```
