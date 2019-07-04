@@ -1,5 +1,7 @@
 All source-code available in [example-module](https://github.com/wavesplatform/WavesSDK-android/tree/master/example/src/main/java/com/mysite/mywavesapplication)
 
+The library is written in Kotlin and network part is based on RxJava and Retrofit, which become modern Android development standard. But if you use your own ways of working with network, like Corutines, you can implement them on our network models, interfaces and crypto-interfaces to prepare, create and sign transactions for Waves blockchain. Any questions, errors found or development difficulties you can write here in [the issues](https://github.com/wavesplatform/WavesSDK-android/issues).
+
 1. (A) Add waves and in necessary Rx-Java libs to your app-project in "app/build.gradle" - file
 
 ```groovy
