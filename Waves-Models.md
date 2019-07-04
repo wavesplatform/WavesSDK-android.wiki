@@ -57,7 +57,7 @@ There are a total of 16 transactions of the Waves platform. There is no exchange
 
     /**
      * Version number of the data structure of the transaction.
-     * The value has to be equal to [WavesConstants.VERSION]
+     * The value has to be equal to 1, 2 or 3
      */
     @SerializedName("version")
     var version: Int = WavesConstants.VERSION
@@ -82,8 +82,8 @@ There are a total of 16 transactions of the Waves platform. There is no exchange
 
     /**
      * Determines the network where the transaction will be published to.
-     * [WavesCrypto.TEST_NET_CHAIN_ID] for test network,
-     * [WavesCrypto.MAIN_NET_CHAIN_ID] for main network
+     * T or 84 in bytes for test network,
+     * W or 87 in for main network
      */
     @SerializedName("chainId")
     var chainId: Byte = WavesSdk.getEnvironment().scheme
@@ -128,7 +128,7 @@ class TransferTransaction(
      */
     fee: Long,
     /**
-     * Additional info [0,[MAX_ATTACHMENT_SIZE]] bytes of string encoded in Base58
+     * Additional info [0,140] bytes of string encoded in Base58
      */
     @SerializedName("attachment") var attachment: String?,
     /**
@@ -168,8 +168,9 @@ class DataTransaction(
          */
         @SerializedName("data") var data: List<Data> = mutableListOf())
     : BaseTransaction(DATA) {
+    //...
+}
 
-    
     /**
      * Data of Data transaction.
      */
@@ -190,8 +191,8 @@ class DataTransaction(
          * Data transaction value can be one of four types:
          * [Long] for integer(0),
          * [Boolean] for boolean(1),
-         * [String] for binary(2)
-         * and [String] string(3). You can use "base64:binaryString" and just "binaryString". Can't be empty string
+         * [String] for binary(2) You can use "base64:binaryString" and just "binaryString". Can't be empty string
+         * and [String] string(3). 
          */
         @SerializedName("value")
         var value: Any?) : Parcelable {
@@ -422,6 +423,22 @@ class MassTransferTransaction(
         @SerializedName("transfers") var transfers: List<Transfer> = mutableListOf())
     : BaseTransaction(MASS_TRANSFER) {
 ```
+Transfer:
+```kotlin
+    /**
+     * The item of the Mass-transfer transaction
+     */
+    @Parcelize
+    class Transfer(
+            /**
+             * Address or alias of Waves blockchain
+             */
+            @SerializedName("recipient") var recipient: String = "",
+            /**
+             * Amount of asset in satoshi
+             */
+            @SerializedName("amount") var amount: Long = 0L) : Parcelable
+```
 ### ReissueTransaction – used to give the ability to reissue more tokens of an asset
 ```kotlin
 /**
@@ -617,7 +634,7 @@ data class CreateOrderRequest(
         @SerializedName("matcherFee") var matcherFee: Long = 300000,
         /**
          * Version number of the data structure of the transaction.
-         * The value has to be equal to 2
+         * The value has to be equal to 1, 2 or 3
          */
         @SerializedName("version") var version: Int = WavesConstants.VERSION,
         /**
@@ -630,27 +647,29 @@ data class CreateOrderRequest(
 ) {
 ```
 * CancelOrderRequest – cancel the order in DEX-matcher
-```kotlin
+```swift
 /**
- * Cancel Order Request in DEX-matcher, decentralized exchange of Waves.
- *
- * It collects orders from users who created CreateOrderRequest,
- * matches and sends it to blockchain it by Exchange transactions.
- */
-class CancelOrderRequest(
+      Cancel Order Request in DEX-matcher, decentralized exchange of Waves.
+
+      It collects orders from users who created CreateOrderRequest,
+      matches and sends it to blockchain it by Exchange transactions.
+     */
+    struct CancelOrder {
         /**
-         * Order Id of order to cancel
+          Order Id of order to cancel
          */
-        @SerializedName("orderId") var orderId: String = "",
+        public let orderId: String
+
         /**
-         * Sender address or alias
+          Order signature by account private key
          */
-        @SerializedName("sender") var sender: String = "",
+        public let signature: String
+
         /**
-         * Order signature by account private key
+          Account public key of the sender in Base58
          */
-        @SerializedName("signature") var signature: String? = null
-) {
+        public let senderPublicKey: String
+
+        public let amountAsset: String
+        public let priceAsset: String
 ```
-
-
