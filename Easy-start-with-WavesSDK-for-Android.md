@@ -85,8 +85,7 @@ fun seedPhraseGeneration() {
     val address: String = WavesCrypto.addressBySeed(newSeed)
 }
 ```
-
-You can see about other methods in WavesCrypto.
+You can see about other methods in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Crypto)
 
 5. Now let's see how we can work with the blockchain.
 
@@ -145,6 +144,7 @@ class MainActivity : AppCompatActivity() {
     }
 }
 ```
+You can change service to [Data](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service), [Matcher](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service) or [Node](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service)
 
 6. Signing and sending a transaction:
 
@@ -175,10 +175,10 @@ private fun transactionsBroadcast() {
             }))
 }
 ```
-Other examples of transactions available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt)
+Other examples of transactions available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt) in tests
 
-7. You can find your transaction in [Explorer](https://wavesexplorer.com) by id.
+7. You can find your transaction in [Explorer](https://wavesexplorer.com) by txId.
 
-8. You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from Faucet. And you can check any sent transactions on Wavesexplorer in Main or Test Net
+8. Also you can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from [Faucet](https://wavesexplorer.com/testnet/faucet). And you can check any sent transactions on Wavesexplorer in Main or Test Net
 
 9. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
