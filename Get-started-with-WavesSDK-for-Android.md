@@ -8,7 +8,7 @@ The library is written in Kotlin and network part is based on RxJava and Retrofi
 dependencies {
     // ...
     // Check last version at https://search.maven.org/artifact/com.wavesplatform
-    implementation 'com.wavesplatform:android-sdk:0.0.1'
+    implementation 'com.wavesplatform:android-sdk:0.0.3'
     // If you will use Waves Rx service method
     implementation 'io.reactivex.rxjava2:rxjava:2.2.7'
     // ...
