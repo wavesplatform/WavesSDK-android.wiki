@@ -21,7 +21,7 @@ dependencies {
     // ...
     implementation(name:'wavesplatform-release', ext:'aar')
     // If you will use Waves Rx service method
-    implementation 'io.reactivex.rxjava2:rxjava:2.2.7'
+    implementation 'io.reactivex.rxjava2:rxjava:2.2.10'
     // ...
 }
 ```
