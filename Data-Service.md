@@ -1,6 +1,6 @@
 is a special Waves service for simple and convenient way to get data from Waves blockchain.
 
-The full list of the Data service methods is available at [Data Service Swagger](https://api.wavesplatform.com/v0/docs/#/) and [Test Data Service](https://api.testnet.wavesplatform.com/v0/docs/)
+The full list of the Data service methods is available at [Data Service Swagger](https://api.wavesplatform.com/v0/docs/#/) and [Test Data Service Swagger](https://api.testnet.wavesplatform.com/v0/docs/)
 
 All code of Data Service available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/net/service/DataService.kt)
 
