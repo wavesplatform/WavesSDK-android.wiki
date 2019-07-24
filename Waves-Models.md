@@ -1,12 +1,12 @@
 Models of transactions and other data transfer objects to work with Waves Services, also it is made to sign data using a private key. It contains transactions and matcher requests
 
-Code of network requests and responses is available [here](https://github.com/wavesplatform/WavesSDK-android/tree/master/wavesplatform/src/main/java/com/wavesplatform/sdk/model)
+Code of network requests and responses is available [here](https://github.com/wavesplatform/WavesSDK-android/tree/master/wavesplatform/src/main/java/com/wavesplatform/sdk/model).
 
 # Transactions
 
 All the data which you can send to the blockchain using transactions should be signed by the senders' private key. Transactions are validated by a node for the correctness of data, fees, and signature. Only if checks are passed transaction will be written in the block by miners.
 
-Find the full list of methods to interact with Waves Node [here](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service)
+Find the full list of methods to interact with Waves Node [here](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service).
 
 In total there are 16 transactions on the Waves platform, but in this implementation, you can find 15 - there is no exchange transaction. It will be available soon. Also, there is no `genesis` transaction - it is the first transaction in the blockchain and, we didn't implement `payment` transaction, because it is deprecated.
 
