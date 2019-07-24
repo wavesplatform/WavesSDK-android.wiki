@@ -571,8 +571,8 @@ class SponsorshipTransaction(
         @SerializedName("minSponsoredAssetFee") var minSponsoredAssetFee: Long?)
     : BaseTransaction(SPONSORSHIP) {
 ```
-### _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
 
+### _ExchangeTransaction_ – Will be available later!
 
 
 # Matcher Requests
