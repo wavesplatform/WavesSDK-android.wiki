@@ -1,8 +1,8 @@
-It is matcher for DEX, decentralized exchange of Waves. It collects orders from users who created CreateOrderRequest, matches and sends it to blockchain by Exchange transactions .
+A matcher is a backend for DEX - decentralized exchange of Waves. It collects orders from users who created CreateOrderRequest, matches and sends it to the blockchain as an Exchange transaction.
 
-The full list of matcher methods is available at [Matcher Service Swagger](https://matcher.wavesplatform.com/api-docs/index.html#/matcher) and [Test Matcher Service Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/matcher)
+The full list of matcher methods is available at [Matcher Service Swagger](https://matcher.wavesplatform.com/api-docs/index.html#/matcher) and [Testnet Matcher Swagger](https://testnet.wavesnodes.com/api-docs/index.html#/matcher).
 
-All code of Matcher Service available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/net/service/MatcherService.kt)
+The source code of Matcher Service is available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/net/service/MatcherService.kt).
 
 ## Methods list:
 * createOrder()
@@ -40,7 +40,7 @@ All code of Matcher Service available [here](https://github.com/wavesplatform/Wa
 * orderBook()
 ```kotlin
     /**
-     * Get the all open trading markets along with trading pairs meta data
+     * Get all open trading markets along with trading pairs meta data
      */
     @GET("matcher/orderbook")
     fun orderBook(): Observable<MarketsResponse>
@@ -71,7 +71,7 @@ All code of Matcher Service available [here](https://github.com/wavesplatform/Wa
 * myOrders()
 ```kotlin
     /**
-     * Get OrderResponse History for a given Asset Pair and Public Key
+     * Get OrderResponse history for a given Asset Pair and Public Key
      */
     @GET("matcher/orderbook/{amountAsset}/{priceAsset}/publicKey/{publicKey}")
     fun myOrders(
@@ -85,7 +85,7 @@ All code of Matcher Service available [here](https://github.com/wavesplatform/Wa
 * matcherPublicKey()
 ```kotlin
     /**
-     * Get matcher public key
+     * Get matchers' public key
      */
     @GET("matcher")
     fun matcherPublicKey(): Observable<String>
