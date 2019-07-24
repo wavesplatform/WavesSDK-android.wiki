@@ -1,10 +1,10 @@
-is net services of blockchain. It have three parts. Both mobile libs contains all necessary methods, but not all. You always can see full list of services methods in our Swagger.
+Waves Services is a bunch of network services to interact with the blockchain. It has three parts. Both mobile libraries contain all the necessary methods, but not all _possible_. You always can see the full list of methods in our [Swagger](https://nodes.wavesplatform.com/api-docs/index.html).
 
 ## [Node Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service)
-is main Waves blockchain service. It help to sends different transactions in blockchain, also it works addresses and aliases. Each miner deploy node.
+Node Service is the main service to work with the Waves blockchain. It helps to send different transactions to the blockchain, also it works with addresses and aliases.
 
 ## [Matcher Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service)
-is matcher Service for DEX, decentralized exchange of Waves. It collects and matches all orders from users by Exchange transactions and sends it to blockchain.
+Matcher Service is a service to interact with DEX (decentralized exchange).
 
 ## [Data Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service)
-is a special Waves service for simple and convenient way to get data from Waves blockchain.
+Data Service is a special Waves service for a simple and convenient way to retrieve some data from the Waves blockchain.
