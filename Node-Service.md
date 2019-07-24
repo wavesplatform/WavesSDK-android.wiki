@@ -1,16 +1,16 @@
-The main service for working with Waves blockchain. Miners deploy their nodes. They process requests, store all information about the network, transactions, and check new transactions with network rules, confirm or reject tries to mate a transaction in a new block. The network rewards miners for this with network tokens.
+The main service to work with Waves blockchain. This service works with Waves nodes. To get an intuition about how a node works and what is it you can read [the documentation](https://docs.wavesplatform.com). A long story short, miners deploy their nodes, they process requests, store all the data about the network, transactions, and validate incoming transactions against network rules, confirm or reject them.
 
-For users, it looks like a normal Internet service on client-server principle. Each node is a synchronized, full or partial copy of a chain of blocks. Cloud infrastructure distribute requests from users.
+For users, it looks like a normal Internet service on the client-server principle. Each node is a synchronized, full or partial copy of a chain of blocks.
 
-The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html) and [Test Node Service Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/assets)
+The full list of node methods is available at [Public Nodes Swagger](https://nodes.wavesnodes.com/api-docs/index.html) and [Testnet Public Nodes Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/assets)
 
-All code of Node Service available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/net/service/NodeService.kt)
+The source code of the Node Service is available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/net/service/NodeService.kt)
 
 ## Methods list:
 * addressesBalance()
 ```kotlin
     /**
-     * Account's Waves balance
+     * Accounts' Waves balance
      * @param address Address
      */
     @GET("addresses/balance/{address}")
@@ -20,7 +20,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * scriptInfo()
 ```kotlin
     /**
-     * Account's script
+     * Accounts' script
      * @param address Address
      */
     @GET("addresses/scriptInfo/{address}")
@@ -30,7 +30,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * assetsBalance()
 ```kotlin
     /**
-     * Account's balances for all assets by address
+     * Accounts' balances for all assets by address
      * @param address Address
      */
     @GET("assets/balance/{address}")
@@ -40,7 +40,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * assetsBalance()
 ```kotlin
     /**
-     * Account's assetId balance by address
+     * Accounts' assetId balance by address
      * @param address Address
      * @param assetId AssetId
      */
@@ -76,7 +76,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * blockHeight()
 ```kotlin
     /**
-     * Get current Waves block-chain height
+     * Get current Waves blockchain height
      */
     @GET("blocks/height")
     fun blockHeight(): Observable<HeightResponse>
@@ -84,7 +84,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * leasingActive()
 ```kotlin
     /**
-     * Active leasing transactions of account
+     * Active leasing transactions of an account
      * @param address Address
      */
     @GET("leasing/active/{address}")
@@ -94,7 +94,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * utilsTime()
 ```kotlin
     /**
-     * Current Node time (UTC)
+     * Current node timestamp (UTC)
      */
     @GET("/utils/time")
     fun utilsTime(): Observable<UtilsTimeResponse>
@@ -103,7 +103,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() – IssueTransaction
 ```kotlin
     /**
-     * Broadcast issue-transaction (typeId = 3)
+     * Broadcast IssueTransaction (typeId = 3)
      * @param transaction IssueTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -112,7 +112,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() – TransferTransaction
 ```kotlin
     /**
-     * Broadcast transfer-transaction (typeId = 4)
+     * Broadcast TransferTransaction (typeId = 4)
      * @param transaction TransferTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -121,7 +121,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() – ReissueTransaction
 ```kotlin
     /**
-     * Broadcast reissue-transaction (typeId = 5)
+     * Broadcast ReissueTransaction (typeId = 5)
      * @param transaction ReissueTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -130,7 +130,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() - BurnTransaction
 ```kotlin
    /**
-     * Broadcast burn-transaction (typeId = 6)
+     * Broadcast BurnTransaction (typeId = 6)
      * @param transaction BurnTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -139,7 +139,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() - ExchangeTransaction
 ```kotlin
     /**
-     * Broadcast exchange-transaction (typeId = 7)
+     * Broadcast ExchangeTransaction (typeId = 7)
      * @param transaction ExchangeTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -148,16 +148,16 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() - CreateLeasingTransaction
 ```kotlin
     /**
-     * Broadcast lease-transaction (typeId = 8)
+     * Broadcast LeaseTransaction (typeId = 8)
      * @param transaction LeaseTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: LeaseTransaction): Observable<LeaseTransactionResponse>
 ```
-* transactionsBroadcast() - CancelLeasingTransaction
+* transactionsBroadcast() - LeaseCancelTransaction
 ```kotlin
    /**
-     * Broadcast lease-cancel-transaction (typeId = 9)
+     * Broadcast LeaseCancelTransaction (typeId = 9)
      * @param transaction LeaseCancelTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -166,7 +166,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() - AliasTransaction
 ```kotlin
    /**
-     * Create alias-transaction. Alias - short name for address  (typeId = 10)
+     * Create AliasTransaction. Alias - short name for address  (typeId = 10)
      * @param transaction AliasTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -175,7 +175,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() - MassTransferTransaction
 ```kotlin
     /**
-     * Broadcast mass-transfer-transaction (typeId = 11)
+     * Broadcast MassTransferTransaction (typeId = 11)
      * @param transaction MassTransferTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -184,16 +184,16 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() - DataTransaction
 ```kotlin
     /**
-     * Broadcast data-transaction (typeId = 12)
+     * Broadcast DataTransaction (typeId = 12)
      * @param transaction DataTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: DataTransaction): Observable<DataTransactionResponse>
 ```
-* transactionsBroadcast() - ScriptTransaction
+* transactionsBroadcast() - SetScriptTransaction
 ```kotlin
     /**
-     * Broadcast set-script-transaction, also called address-script  (typeId = 13)
+     * Broadcast SetScriptTransaction, also called account-script  (typeId = 13)
      * @param transaction SetScriptTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -202,7 +202,7 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() - SponsorshipTransaction
 ```kotlin
    /**
-     * Broadcast sponsorship-transaction  (typeId = 14)
+     * Broadcast SponsorshipTransaction  (typeId = 14)
      * @param transaction SponsorshipTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
@@ -211,16 +211,16 @@ All code of Node Service available [here](https://github.com/wavesplatform/Waves
 * transactionsBroadcast() - SetAssetScriptTransaction
 ```kotlin
     /**
-     * Broadcast set-asset-script-transaction (typeId = 15)
+     * Broadcast SetAssetScriptTransaction (typeId = 15)
      * @param transaction SetAssetScriptTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
     fun transactionsBroadcast(@Body transaction: SetAssetScriptTransaction): Observable<SetAssetScriptTransactionResponse>
 ```
-* transactionsBroadcast() - ScriptInvocationTransaction
+* transactionsBroadcast() - InvokeScriptTransaction
 ```kotlin
     /**
-     * Broadcast invoke-script-transaction (typeId = 16)
+     * Broadcast InvokeScriptTransaction (typeId = 16)
      * @param transaction InvokeScriptTransaction with signature by privateKey
      */
     @POST("transactions/broadcast")
