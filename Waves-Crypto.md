@@ -1,56 +1,34 @@
-Collection of functions to work with Waves basic types and crypto primitives used by Waves. All code available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/crypto/WavesCrypto.kt)
-
-## Main definitions
-
-###### Seed or seed-phrase
-list of words which store all the information needed to recover a private key. Usually it generate from prepared 2048 words list by BIP39 mnemonic code and look like "same era morning alarm must faculty wealth sister wise myth install party fabric unaware depart" but can be any string with any length.
-
-###### Private key or secret key
-it's a string or byte array is paired with a public key to set off algorithms for text encryption and decryption. It is created as part of public key cryptography during asymmetric-key encryption and used to decrypt and transform a message to a readable format. Public and private keys are paired for secure communication. It's give access to account! Loss or publicity of it can lead to loss of control of the funds registered to the blockchain address.
-
-###### Public-key
-t's a string or byte array, open or public part of pair public and private keys. Public key can be compute from private key only by owner. And only owner can create signatures by his private key. Everyone who have signature can verify it and owner by public key. Everyone can create address in blockchain by public key with Base58 encode.
-
-###### Base64
-binary-to-text and reverse encoding function function used to represent binary data in an ASCII string format by translating it into a radix-64 representation. The implementation uses A–Z, a–z, and 0–9 for the first 62 values and '+', '/' characters. In Waves blockchain it often uses for different attachments and aliases.
-
-###### Base58
-binary-to-text and reverse encoding function used to represent large integers as alphanumeric text. Compared to Base64 the following similar-looking letters are omitted: * 0 (zero), O (capital o), I (capital i) and l (lower case L) as well as the non-alphanumeric characters '+', '/'. 
-
-Crypto-methods blake2b, keccak and sha256 needs for creation private key from seed.
-
-###### Signification
-is the process of calculation specific crypto-function that returns a unique data array from data transaction and unique data of private key known only by owner. Signature determines issuer public key who create the transaction.
+Collection of functions to work with Waves Blockchain basic types and crypto primitives used by Waves. The source code is available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/main/java/com/wavesplatform/sdk/crypto/WavesCrypto.kt)
 
 ## Methods list:
 
 * blake2b()
 ```kotlin
     /**
-     * BLAKE2 are cryptographic hash function
+     * BLAKE2 is a cryptographic hash function
      *
      * @param input byte array of input data
-     * @return byte array of hash values
+     * @return hashed value as byte array
      */
     fun blake2b(input: Bytes): Bytes
 ```
 * keccak()
 ```kotlin
    /**
-     * Keccak are secure hash algorithm
+     * Keccak is a secure hash algorithm
      *
      * @param input byte array of input data
-     * @return byte array of hash values
+     * @return hashed value as byte array
      */
     fun keccak(input: Bytes): Bytes
 ```
 * sha256()
 ```kotlin
     /**
-     * SHA-256 are cryptographic hash function
+     * SHA-256 is a cryptographic hash function
      *
      * @param input byte array of input data
-     * @return byte array of hash values
+     * @return hashed value as byte array
      */
     fun sha256(input: Bytes): Bytes
 ```
@@ -85,7 +63,7 @@ is the process of calculation specific crypto-function that returns a unique dat
      *  string format by translating it into a radix-64 representation.
      *  The implementation uses A–Z, a–z, and 0–9 for the first 62 values and '+', '/'
      *
-     *  @param input byte array containing binary data to encode.
+     *  @param input byte array containing binary data to encode
      *  @return String containing Base64 characters
      */
     fun base64encode(input: Bytes): String
@@ -104,21 +82,21 @@ is the process of calculation specific crypto-function that returns a unique dat
 * keyPair()
 ```kotlin
     /**
-     * @return a public and private key-pair by seed-phrase
+     * @return a public and private key-pair by seed phrase
      */
     fun keyPair(seed: Seed): KeyPair
 ```
 * publicKey()
 ```kotlin
     /**
-     * @return a public key as String by seed-phrase
+     * @return a public key as String by seed phrase
      */
     fun publicKey(seed: Seed): PublicKey
 ```
 * privateKey()
 ```kotlin
     /**
-     * @return a private key as String by seed-phrase
+     * @return a private key as String by seed phrase
      */
     fun privateKey(seed: Seed): PrivateKey
 ```
@@ -139,8 +117,8 @@ is the process of calculation specific crypto-function that returns a unique dat
 * randomSeed()
 ```kotlin
     /**
-     * Random Seed-phrase generator from 2048 prepared words.
-     * It's a list of words which store all the information needed to recover a private key
+     * Random Seed-phrase generator from 2048 predefined words
+     * It's a list of words which stores all the information needed to recover a private key
      * @return a new randomly generated BIP39 seed-phrase
      */
     fun randomSeed(): Seed
@@ -150,8 +128,8 @@ is the process of calculation specific crypto-function that returns a unique dat
     /**
      * @param privateKey is a key to an address that gives access
      * to the management of the tokens on that address as String.
-     * It is string encoded by Base58 from byte array.
-     * @return signature for the bytes by privateKey as byte array
+     * It is a Base58 string from a byte array.
+     * @return signature for the bytes by privateKey as a byte array
      */
     fun signBytesWithPrivateKey(bytes: Bytes, privateKey: PrivateKey): Bytes
 ```
@@ -179,12 +157,12 @@ is the process of calculation specific crypto-function that returns a unique dat
 * verifyAddress()
 ```kotlin
     /**
-     * Checks address for a valid by optional chainId and publicKey params
-     * If params non null it's will be checked.
+     * Checks the validity of an address by optional chainId and publicKey params
+     * If params non-null it will be checked.
      * @param address a unique identifier of an account on the Waves blockchain
-     * @param chainId it's id of blockchain network 'W' for production and 'T' for test net
+     * @param chainId is an id of blockchain network ('W' for mainnet and 'T' for testnet)
      * @param publicKey
-     * @return true if address is a valid Waves address for optional chainId and publicKey
+     * @return true if the address is a valid Waves address for optional provided chainId and publicKey
      */
     fun verifyAddress(address: Address, chainId: String? = null, publicKey: PublicKey? = null): Boolean
 ```
