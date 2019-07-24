@@ -1,8 +1,12 @@
-All source-code available in [example-module](https://github.com/wavesplatform/WavesSDK-android/tree/master/example/src/main/java/com/mysite/mywavesapplication)
+All source codes are available in [example-module](https://github.com/wavesplatform/WavesSDK-android/tree/master/example/src/main/java/com/mysite/mywavesapplication)
 
-The library is written in Kotlin and network part is based on RxJava and Retrofit, which become modern Android development standard. But if you use your own ways of working with network, like Corutines, you can implement them on our network models, interfaces and crypto-interfaces to prepare, create and sign transactions for Waves blockchain. Any questions, errors found or development difficulties you can write here in [the issues](https://github.com/wavesplatform/WavesSDK-android/issues).
+This library is written in Kotlin and network part is based on RxJava and Retrofit, which become the modern Android development standard. If you use your own ways of working with a network, like Coroutines, you can implement them using network models, interfaces and crypto-primitives from this library. They allow to prepare, create and sign transactions for Waves blockchain. Feel free to report any bugs, issues or typos [here](https://github.com/wavesplatform/WavesSDK-android/issues).
 
-1. (A) Add waves and in necessary Rx-Java libs to your app-project in "app/build.gradle" - file
+## Get started
+
+Let's get started and go step-by-step.
+
+1. (A) Add Waves Android SDK and Rx-Java (if needed) libraries to your app-project in `app/build.gradle` file
 
 ```groovy
 dependencies {
@@ -14,8 +18,7 @@ dependencies {
     // ...
 }
 ```
-1. (B) Or you can add wavesplatform-release.aar-file to your app
-from [here](https://github.com/wavesplatform/WavesSDK-android/releases) to app/libs
+1. (B) Or you can add wavesplatform-release.aar-file to your app from [here](https://github.com/wavesplatform/WavesSDK-android/releases) to `app/libs`
 ```groovy
 dependencies {
     // ...
@@ -25,7 +28,8 @@ dependencies {
     // ...
 }
 ```
-And add libs to your project in root/build.gradle
+
+And add libraries to your project in `root/build.gradle`
 ```groovy
     //...
     allprojects {
@@ -41,7 +45,7 @@ And add libs to your project in root/build.gradle
     //...
 ```
 
-2. Add uses-permission about Internet in "app/src/main/manifest.xml" - file of project
+2. Add uses-permissions about Internet in a manifest file (`app/src/main/manifest.xml`)
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -75,7 +79,7 @@ class App : Application() {
 }
 ```
 
-4. Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Crypto).
+4. Now everything is ready to start using Waves. For example, we want to generate a new seed phrase and get an address for blockchain. It is available in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Crypto) module.
 
 ```java
 fun seedPhraseGeneration() {
@@ -85,7 +89,7 @@ fun seedPhraseGeneration() {
     val address: String = WavesCrypto.addressBySeed(newSeed)
 }
 ```
-You can see about other methods in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Crypto)
+You can find more details about other methods in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Crypto)
 
 5. Now let's see how we can work with the blockchain.
 
@@ -175,10 +179,10 @@ private fun transactionsBroadcast() {
             }))
 }
 ```
-Other examples of transactions available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt) in tests
+Other examples of transactions are available [here](https://github.com/wavesplatform/WavesSDK-android/blob/master/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt) in tests
 
-7. You can find your transaction in [Explorer](https://wavesexplorer.com) by txId.
+7. You can find your transaction in [Explorer](https://wavesexplorer.com) by transaction ID - `txId`.
 
-8. Also you can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from [Faucet](https://wavesexplorer.com/testnet/faucet). And you can check any sent transactions on Wavesexplorer in Main or Test Net
+8. Also, you can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libraries. You can get some Testnet Waves to your balance in the [faucet](https://wavesexplorer.com/testnet/faucet). And you can check any sent transactions in Wavesexplorer in the Mainnet or in the Testnet
 
-9. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
+9. Basically, that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service) for your great apps. Let your app start working with Waves 🤝
