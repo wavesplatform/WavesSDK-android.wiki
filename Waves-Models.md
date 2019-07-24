@@ -579,7 +579,7 @@ class SponsorshipTransaction(
 
 Find the full list of methods to work with Matcher [here](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service)
 
-* CreateOrderRequest – create a order to DEX-matcher, decentralized exchange of Waves
+* CreateOrderRequest – create an order fro DEX-matcher - decentralized exchange of Waves
 ```kotlin
 /**
  * Create Order Request to DEX/Matcher - decentralized exchange of Waves.
