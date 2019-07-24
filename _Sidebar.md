@@ -6,5 +6,5 @@
 #### [Matcher Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service)
 #### [Data Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service)
 #### [Node Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service)
-#### [Useful links](https://github.com/wavesplatform/WavesSDK-android/wiki/Links)нормаааа
+#### [Useful links](https://github.com/wavesplatform/WavesSDK-android/wiki/Links)
 #### [Definitions](https://github.com/wavesplatform/WavesSDK-android/wiki/Definitions)
