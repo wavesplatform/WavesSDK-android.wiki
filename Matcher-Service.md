@@ -1,4 +1,4 @@
-A matcher is a backend for DEX - decentralized exchange of Waves. It collects orders from users who created CreateOrderRequest, matches and sends it to the blockchain as an Exchange transaction.
+A matcher is a backend for DEX - decentralized exchange of Waves. It collects orders from the users, matches and sends it to the blockchain as an Exchange transaction.
 
 The full list of matcher methods is available at [Mainnet Matcher Swagger](https://matcher.wavesplatform.com/api-docs/index.html#/matcher) and [Testnet Matcher Swagger](https://testnet.wavesnodes.com/api-docs/index.html#/matcher).
 
