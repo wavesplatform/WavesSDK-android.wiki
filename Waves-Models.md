@@ -1,6 +1,6 @@
 Models of transactions and other data transfer objects to work with Waves Services, also it is made to sign data using a private key. It contains transactions and matcher requests
 
-Code of requests and responses are available [here](https://github.com/wavesplatform/WavesSDK-android/tree/master/wavesplatform/src/main/java/com/wavesplatform/sdk/model)
+Code of network requests and responses is available [here](https://github.com/wavesplatform/WavesSDK-android/tree/master/wavesplatform/src/main/java/com/wavesplatform/sdk/model)
 
 # Transactions
 
