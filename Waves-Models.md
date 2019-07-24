@@ -572,7 +572,7 @@ class SponsorshipTransaction(
     : BaseTransaction(SPONSORSHIP) {
 ```
 
-### _ExchangeTransaction_ – Will be available later!
+> _ExchangeTransaction_ – Will be available later!
 
 
 # Matcher Requests
