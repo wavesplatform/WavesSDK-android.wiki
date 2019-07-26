@@ -101,6 +101,7 @@ The source code of the Node Service is available [here](https://github.com/waves
 ```
 
 * transactionsBroadcast() – IssueTransaction
+
 The Issue transaction adds a new asset in the blockchain.
 Issue transaction is used to give the user the possibility to issue his/her own tokens on Waves blockchain. The user can define the exact amount of the issued tokens and he can reissue more tokens later by enabling the reissuable flag (1- true).
 A script can be developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
