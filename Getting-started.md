@@ -18,6 +18,17 @@ dependencies {
     // ...
 }
 ```
+Add jitpack in root/build.gradle
+```groovy
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven { url "https://jitpack.io" }
+    }
+}
+```
+
 1. (B) Or you can add wavesplatform-release.aar-file to your app from [here](https://github.com/wavesplatform/WavesSDK-android/releases) to `app/libs`
 ```groovy
 dependencies {
