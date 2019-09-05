@@ -1,8 +1,8 @@
-Mobile keeper is part of Waves client app, it designed to send or sign transactions created in third-party applications. Waves Keeper keep your seed phrase in the safe wallet and do not pass access it on to third parties.
+Mobile keeper is part of Waves client app, it designed to send or sign transactions created in third-party applications, but keep your seed-phrase in the safe place and do not show it to that applications. It is care about Waves blockchain users safety.
 
-You must create an application using this Waves Mobile SDK and create one of allowed transactions and send it via special intent to client. User will see details of your transaction and accept or reject it. You can create two options for keeper: sign or send. Both ways returns signed transaction after user accept, but send also add transaction to Waves blockchain.
+For using Mobile keeper you must create an application with this Waves Mobile SDK, create one of allowed transactions and send it via special intent to keeper. User will see details of your transaction and accept or reject it. You can create two options for keeper: sign or send. Both ways returns signed transaction after user accept, but send also add transaction to Waves blockchain.
 
-Now we support only three main types: transfer, data and invoke script transactions. In future keeper will support all types. You can find examples of transactions [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt) 
+Now we support only three main types: transfer, data and invoke script transactions. In future keeper will support all types. You can find examples of transactions [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt) and all examples of this tutotial is [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/example/src/main/java/com/mysite/mywavesapplication/MainActivity.kt)
 
 1. Configure dApp before Waves Keeper using
 ```kotlin
@@ -12,8 +12,8 @@ class App : Application() {
         // You must configure dApp before Waves Keeper using eg. in Application-class
         WavesSdk.keeper().configureDApp(
             context = this,
-            dAppName = "My Waves DApp",
-            dAppIconUrl = "https://avatars2.githubusercontent.com/u/18295288")
+            dAppName = "My Waves DApp", // Name of your dApp
+            dAppIconUrl = "https://avatars2.githubusercontent.com/u/18295288") // Link to your dApp image
 
         // Also if you will send transaction via Waves Mobile SDK
         // you init like WavesSdk.init(this)
