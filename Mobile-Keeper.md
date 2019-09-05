@@ -39,6 +39,7 @@ class App : Application() {
         object : KeeperCallback<DataTransactionResponse> {    // Keeper response listener 
             override fun onSuccess(result: KeeperResult.Success<DataTransactionResponse>) {
                 // Return success response transaction from blockchain in result
+                // Check your transaction at https://wavesexplorer.com/tx/<TXID>
                 Log.d("KEEPERTEST", "TXID: " + result.transaction?.id)
             }
 
