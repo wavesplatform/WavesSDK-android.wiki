@@ -20,7 +20,7 @@ class App : Application() {
     }
 }
 ```
-2. Prepare and send transaction to Waves keeper for add it to Waves blockchain or just signification
+2. Prepare and send transaction to Waves keeper for add it to Waves blockchain or just get signification from it
 ```kotlin
     // Preparing Data transaction, use also TransferTransaction or InvokeScriptTransaction
     val dataTransaction = DataTransaction(
