@@ -2,6 +2,7 @@
 #### [Getting started](https://github.com/wavesplatform/WavesSDK-android/wiki/Getting-started)
 #### [Waves-Crypto](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Crypto)
 #### [Waves-Models](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Models)
+#### [Waves-Keeper](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Keeper)
 #### [Waves Services](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Services)
 #### [Matcher Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service)
 #### [Data Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service)
