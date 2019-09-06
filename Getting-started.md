@@ -18,6 +18,7 @@ dependencies {
 }
 ```
 With last SDK version:
+
 ![Maven Central](https://img.shields.io/maven-central/v/com.wavesplatform/android-sdk?color=1A4AC8)
 
 Add jitpack in root/build.gradle
