@@ -67,6 +67,6 @@ class App : Application() {
 ```
 Check your transaction at [wavesexplorer.com](https://wavesexplorer.com) or [wavesexplorer.com/testnet](https://wavesexplorer.com/testnet)
 
-For turn on developer option for switch Waves client Android application to TestNet tap 10 times on Waves logo on side menu.
+Tap 10 times on Waves logo on sidebar menu in Android Waves client application to turn on developer option with TestNet.
 
 After transaction signification you can send transaction to blockchain. Remember timestamp valid for +/- 90 min and you can't change timestamp without changes in signature.
