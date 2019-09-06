@@ -7,7 +7,7 @@ This library is written in Kotlin and network part is based on RxJava and Retrof
 Let's get started and go step-by-step.
 
 1. (A) Add Waves Android SDK and Rx-Java (if needed) libraries to your app-project in `app/build.gradle` file
-
+[![Maven Central](https://img.shields.io/maven-central/v/com.wavesplatform/android-sdk?color=1A4AC8)]
 ```groovy
 dependencies {
     // ...
