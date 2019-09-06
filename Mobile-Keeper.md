@@ -4,7 +4,9 @@ For using Mobile keeper you must create an application with this Waves Mobile SD
 
 Now we support only three main types: transfer, data and invoke script transactions. In future keeper will support all types. You can find examples of transactions [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt) and all examples of this tutotial is [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/example/src/main/java/com/mysite/mywavesapplication/MainActivity.kt)
 
-1. Configure dApp before Waves Keeper using
+1. Waves Android mobile keeper based on [Waves-SDK](https://github.com/wavesplatform/WavesSDK-android/wiki/Getting-started)
+
+2. Configure dApp before Waves Keeper using
 ```kotlin
 class App : Application() {
     override fun onCreate() {
@@ -20,7 +22,7 @@ class App : Application() {
     }
 }
 ```
-2. Prepare and send transaction to Waves keeper for add it to Waves blockchain or just get signification from it
+3. Prepare and send transaction to Waves keeper for add it to Waves blockchain or just get signification from it
 ```kotlin
     // Preparing Data transaction, use also TransferTransaction or InvokeScriptTransaction
     val dataTransaction = DataTransaction(
@@ -63,4 +65,6 @@ class App : Application() {
             }
         })
 ```
+Check your transaction at [https://wavesexplorer.com/tx/<TXID>](https://wavesexplorer.com) 
+
 After transaction signification you can send transaction to blockchain. Remember timestamp valid for +/- 90 min and you can't change timestamp without changes in signature.
