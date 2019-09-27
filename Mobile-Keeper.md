@@ -60,7 +60,7 @@ class App : Application() {
             }
  
             override fun onFailed(error: KeeperResult.Error) {
-                // Return failed or reject desigion of user
+                // Return failed or reject decision of user
                 Log.d("KEEPERTEST", error.toString())
             }
         })
