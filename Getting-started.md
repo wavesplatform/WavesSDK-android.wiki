@@ -11,7 +11,7 @@ Let's get started and go step-by-step.
 dependencies {
     // ...
     // Check last version at https://search.maven.org/artifact/com.wavesplatform
-    implementation 'com.wavesplatform:android-sdk:0.0.7'
+    implementation 'com.wavesplatform:android-sdk:0.0.8'
     // If you will use Waves Rx service method
     implementation 'io.reactivex.rxjava2:rxjava:2.2.10'
     // ...
